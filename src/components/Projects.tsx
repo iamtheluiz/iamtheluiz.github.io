@@ -1,5 +1,8 @@
-import { Github, Globe } from "lucide-react";
+import { Github, Globe, Youtube } from "lucide-react";
 import { Button } from "./ui/button";
+import ecosDeHermesLogo from "../assets/ecos-de-hermes-logo.png";
+
+const eventosEmFocoChannelLogo = "https://yt3.googleusercontent.com/XdUI2_Yajp_iUdczRxPQpzHKxijSWokj2R7mNfgG7X_ozA9kjAwa47ulAHvHjfGSmbhHiuNX4g=s480-c-k-c0x00ffffff-no-rj";
 
 export function Projects() {
 	return (
@@ -7,6 +10,42 @@ export function Projects() {
 		<section id="projects" className="container max-w-5xl mx-auto py-6 md:py-8 lg:py-10">
 			<h2 className="font-bold text-3xl md:text-5xl mb-12">Meus Projetos</h2>
 			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4 lg:gap-6">
+				<div className="rounded-lg border bg-card text-card-foreground shadow-sm flex flex-col lg:flex-row">
+					<div className="w-full lg:w-1/3 p-2 flex items-center">
+						<img alt="Logo do projeto Ecos de Hermes" loading="lazy" decoding="async" data-nimg="1" className="w-80 min-w-full rounded-md object-cover" src={ecosDeHermesLogo} />
+					</div>
+					<div className="w-full lg:w-2/3">
+						<div className="flex flex-col space-y-1.5 p-6">
+							<h3 className="text-2xl font-semibold leading-none tracking-tight">🔊 Ecos de Hermes</h3>
+							<div className="flex flex-wrap gap-2">
+								<div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">TypeScript</div>
+								<div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">React</div>
+								<div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">Remotion</div>
+								<div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">Inteligência Artificial</div>
+							</div>
+						</div>
+						<div className="p-6 pt-0">
+							<p className="text-sm text-muted-foreground">Projeto autoral dedicado à criação de vídeos curtos e impactantes com foco em notícias internacionais, geopolítica, economia e finanças globais. Utiliza TypeScript, React Remotion e inteligência artificial para aliar fatos da atualidade, narrativa concisa e apelo visual.</p>
+						</div>
+						<div className="p-6 pt-0 flex items-center gap-3">
+							<img src={eventosEmFocoChannelLogo} alt="Logo do canal Eventos em Foco" className="w-12 h-12 rounded-full" loading="lazy" decoding="async" />
+							<div>
+								<p className="text-sm font-medium">Eventos em Foco</p>
+								<p className="text-xs text-muted-foreground">Canal no YouTube com mais de 14 mil inscritos e 6 milhões de visualizações.</p>
+							</div>
+						</div>
+						<div className="flex items-center p-6 pt-0">
+							<div className="grid grid-cols-2 w-full gap-3">
+								<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@EventosEmFoco" style={{ textDecoration: 'underline' }}>
+									<Button size="default" variant="outline" className="w-full col-span-2" aria-label="Acessar canal Eventos em Foco no YouTube">
+										<Youtube />
+										Canal no YouTube
+									</Button>
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
 				<div className="rounded-lg border bg-card text-card-foreground shadow-sm flex flex-col lg:flex-row">
 					<div className="w-full lg:w-1/3 p-2 flex items-center">
 						<img alt="Screenshot do projeto Gantt Organon" loading="lazy" decoding="async" data-nimg="1" className="w-80 min-w-full rounded-md object-cover" src="https://raw.githubusercontent.com/iamtheluiz/gantt-organon/main/docs/screenshots/project.png" />
@@ -94,14 +133,14 @@ export function Projects() {
 						</div>
 						<div className="flex items-center p-6 pt-0">
 							<div className="grid grid-cols-2 w-full gap-3">
-								<a target="_blank" rel="noreferrer" href="https://cinemais-admin.vercel.app/">
-									<Button size="default" variant="outline" className="w-full">
+								<a target="_blank" rel="noopener noreferrer" href="https://cinemais-admin.vercel.app/" style={{ textDecoration: 'underline' }}>
+									<Button size="default" variant="outline" className="w-full" aria-label="Acessar Website do projeto Cinemais">
 										<Globe />
 										Website
 									</Button>
 								</a>
-								<a target="_blank" rel="noreferrer" href="https://github.com/iamtheluiz/cinemais-admin">
-									<Button size="default" variant="outline" className="w-full">
+								<a target="_blank" rel="noopener noreferrer" href="https://github.com/iamtheluiz/cinemais-admin" style={{ textDecoration: 'underline' }}>
+									<Button size="default" variant="outline" className="w-full" aria-label="Acessar repositório do projeto Cinemais">
 										<Github />
 										Repositório
 									</Button>

@@ -1,3 +1,5 @@
+import { Github } from "lucide-react";
+
 export function Work() {
   return (
     <section id="experience" className="container max-w-5xl mx-auto py-6 md:py-8 lg:py-10">
@@ -12,11 +14,19 @@ export function Work() {
           <div className="text-gray-500 dark:text-gray-400">Março de 2025 - Atualmente
           </div>
           <div className="mt-2">
-            <h6 className="font-medium">Responsabilidades Principais:</h6>
+            <p className="text-gray-500 text-sm">Desenvolvedor frontend focado na criação e manutenção de componentes reutilizáveis para o <a target="_blank" rel="noopener noreferrer" className="text-cyan-700 underline" href="https://po-ui.io/" aria-label="Site do PO-UI">PO UI</a>, contribuindo ativamente para uma biblioteca open source, baseada em Angular, usada por múltiplas aplicações corporativas.</p>
+            <h6 className="font-medium mt-4">Atuação:</h6>
             <ul className="text-gray-500 text-sm list-disc pl-4">
-              <li>Desenvolvimento e manutenção da biblioteca open source <a target="_blank" rel="noopener noreferrer" className="text-cyan-700 underline" href="https://po-ui.io/" aria-label="Site do PO-UI">PO-UI</a></li>
-              <li>Crio testes unitários e end-to-end para garantia da entrega e realização de testes de regressão</li>
+              <li>Desenvolvimento de novos componentes Angular, refinamento de componentes existentes, integração de handoffs do Figma e garantia de qualidade com testes unitários e E2E.</li>
+              <li>Tradução fiel de handoffs do Figma para componentes reutilizáveis, assegurando consistência visual e experiência do usuário em múltiplas plataformas.</li>
+              <li>Desenvolvimento extensivo de testes unitários e cenários de integração (Jasmine/TestBed, fakeAsync), além de práticas para facilitar testes de regressão e automatização E2E.</li>
+              <li>Participação no fluxo de releases, versionamento e publicação, revisão de PRs e trabalho colaborativo com a comunidade para manter estabilidade e evolução da biblioteca.</li>
+              <li>Refatoração de animações SVG para animações CSS (keyframes), reduzindo custo de renderização e melhorando fluidez.</li>
             </ul>
+            <a target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-cyan-700 underline mt-4" href="https://github.com/luiz-s-vasconcellos" aria-label="GitHub TOTVS de Luiz Gustavo">
+              <Github className="w-4 h-4" />
+              GitHub TOTVS
+            </a>
           </div>
         </div>
         <div className="grid gap-1 relative">
