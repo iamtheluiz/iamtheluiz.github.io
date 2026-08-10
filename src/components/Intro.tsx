@@ -10,7 +10,8 @@ export function Intro() {
         </div>
         <div className="w-full lg:w-2/3 space-y-4">
           <div className="space-y-2">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tighter ">Olá 👋, Eu sou Luiz Gustavo</h1>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tighter">Luiz Gustavo – Desenvolvedor Frontend e Full Stack</h1>
+            <p className="text-lg text-gray-500 dark:text-gray-400">Olá 👋, eu sou Luiz Gustavo.</p>
           </div>
           <p className="max-w-[600px] lg:text-lg text-gray-500 dark:text-gray-400">Sou desenvolvedor full stack e acredito que linguagens e ferramentas são instrumentos para atender uma necessidade, sendo necessário e importante conseguir experimentar e aprender novos conhecimentos a cada oportunidade.</p>
           <nav aria-label="Redes sociais" className="space-x-4">

@@ -1,6 +1,6 @@
 export function Certification() {
   return (
-    <section id="Certification" className="container max-w-5xl mx-auto py-6 md:py-8 lg:py-10">
+    <section id="certification" className="container max-w-5xl mx-auto py-6 md:py-8 lg:py-10">
       <h2 className="font-bold text-3xl md:text-5xl mb-12">Certificações
       </h2>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
