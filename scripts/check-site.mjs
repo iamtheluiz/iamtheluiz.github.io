@@ -68,9 +68,20 @@ for (const file of [
   "luiz-gustavo.webp",
   "robots.txt",
   "sitemap.xml",
+  "curriculo-luiz-gustavo.pdf",
 ]) {
   assert.ok(existsSync(join(dist, file)), `dist/${file} está faltando.`);
 }
+
+const curriculoPath = join(dist, "curriculo-luiz-gustavo.pdf");
+assert.ok(
+  readFileSync(curriculoPath).subarray(0, 5).equals(Buffer.from("%PDF-")),
+  "curriculo-luiz-gustavo.pdf não parece um PDF válido.",
+);
+assert.ok(
+  statSync(curriculoPath).size > 20000,
+  "curriculo-luiz-gustavo.pdf parece incompleto.",
+);
 assert.equal(
   readFileSync(join(dist, "CNAME"), "utf8").trim(),
   "luizvasconcellos.com.br",
@@ -101,6 +112,9 @@ for (const text of [
   "Engenheiro de Plataforma e Developer Experience",
   "Analista de Frontend",
   "PO UI",
+  "Como eu trabalho no PO UI",
+  "Do handoff ao release",
+  "Baixar currículo",
   "PO Poker",
   "Projeto independente, não oficial do PO UI/TOTVS.",
   "Ecos de Hermes",

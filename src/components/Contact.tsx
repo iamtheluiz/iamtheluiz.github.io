@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+import { FileDown, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "./ui/button";
 
 export function Contact() {
@@ -33,6 +33,20 @@ export function Contact() {
             <a href="mailto:luiz.s.vasconcellos@gmail.com">
               <Mail aria-hidden="true" />
               Fale comigo
+            </a>
+          </Button>
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white"
+          >
+            <a
+              href="/curriculo-luiz-gustavo.pdf"
+              download="Curriculo-Luiz-Gustavo.pdf"
+            >
+              <FileDown aria-hidden="true" />
+              Baixar currículo
             </a>
           </Button>
           <Button

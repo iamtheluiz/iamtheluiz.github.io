@@ -3,12 +3,14 @@ import { Contact } from "./components/Contact";
 import { Education } from "./components/Education";
 import { Intro } from "./components/Intro";
 import { Navigation } from "./components/Navigation";
+import { PoUiCase } from "./components/PoUiCase";
 import { Projects } from "./components/Projects";
 import { Work } from "./components/Work";
 
 const footerLinks = [
   { href: "#home", label: "Início" },
   { href: "#experience", label: "Experiência" },
+  { href: "#po-ui", label: "PO UI" },
   { href: "#projects", label: "Projetos" },
   { href: "#contact", label: "Contato" },
 ];
@@ -28,6 +30,7 @@ function App() {
       <main id="main-content">
         <Intro />
         <Work />
+        <PoUiCase />
         <Projects />
         <Education />
         <Certification />

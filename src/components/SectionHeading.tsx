@@ -9,7 +9,7 @@ export function SectionHeading({ id, title, description }: SectionHeadingProps) 
     <div className="mb-10 md:mb-12">
       <h2
         id={id}
-        className="text-3xl font-bold tracking-tight text-slate-950 md:text-4xl"
+        className="text-3xl font-bold tracking-tight text-slate-950 text-balance md:text-4xl"
       >
         {title}
       </h2>

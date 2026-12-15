@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "check": "node scripts/check-site.mjs",
+    "cv": "node scripts/build-cv.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

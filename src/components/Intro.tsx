@@ -1,4 +1,12 @@
-import { Building2, Github, Languages, Linkedin, Mail, MapPin } from "lucide-react";
+import {
+  Building2,
+  FileDown,
+  Github,
+  Languages,
+  Linkedin,
+  Mail,
+  MapPin,
+} from "lucide-react";
 import { Button } from "./ui/button";
 
 const facts = [
@@ -84,6 +92,15 @@ export function Intro() {
               <a href="mailto:luiz.s.vasconcellos@gmail.com">
                 <Mail aria-hidden="true" />
                 Fale comigo
+              </a>
+            </Button>
+            <Button asChild variant="outline">
+              <a
+                href="/curriculo-luiz-gustavo.pdf"
+                download="Curriculo-Luiz-Gustavo.pdf"
+              >
+                <FileDown aria-hidden="true" />
+                Baixar currículo
               </a>
             </Button>
             <Button asChild variant="outline">

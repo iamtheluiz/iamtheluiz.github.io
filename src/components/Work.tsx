@@ -1,4 +1,4 @@
-import { Github } from "lucide-react";
+import { ArrowDown, Github } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
 type Role = {
@@ -159,17 +159,28 @@ export function Work() {
                   )}
 
                   {roleIndex === experience.roles.length - 1 &&
-                    experience.link && (
-                      <a
-                        href={experience.link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={experience.link.ariaLabel}
-                        className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-cyan-800 underline decoration-cyan-700/30 underline-offset-4 transition-colors hover:decoration-cyan-700"
-                      >
-                        <Github className="h-4 w-4" aria-hidden="true" />
-                        {experience.link.label}
-                      </a>
+                    experience.company === "TOTVS" && (
+                      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+                        {experience.link && (
+                          <a
+                            href={experience.link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={experience.link.ariaLabel}
+                            className="inline-flex items-center gap-1.5 text-sm font-medium text-cyan-800 underline decoration-cyan-700/30 underline-offset-4 transition-colors hover:decoration-cyan-700"
+                          >
+                            <Github className="h-4 w-4" aria-hidden="true" />
+                            {experience.link.label}
+                          </a>
+                        )}
+                        <a
+                          href="#po-ui"
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-cyan-800 underline decoration-cyan-700/30 underline-offset-4 transition-colors hover:decoration-cyan-700"
+                        >
+                          <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                          Como eu trabalho no PO UI
+                        </a>
+                      </div>
                     )}
                 </div>
               ))}

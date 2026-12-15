@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 const links = [
   { href: "#home", label: "Início" },
   { href: "#experience", label: "Experiência" },
+  { href: "#po-ui", label: "PO UI" },
   { href: "#projects", label: "Projetos" },
   { href: "#education", label: "Formação" },
   { href: "#certification", label: "Certificações" },
