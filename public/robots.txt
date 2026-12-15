@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://iamtheluiz.github.io/sitemap.xml
+
+Sitemap: https://luizvasconcellos.com.br/sitemap.xml

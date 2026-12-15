@@ -1,29 +1,83 @@
+import { ExternalLink } from "lucide-react";
+import { SectionHeading } from "./SectionHeading";
+import azureAdministrator from "../assets/certifications/azure-administrator.webp";
+import azureDevOpsExpert from "../assets/certifications/azure-devops-expert.webp";
+import metaFrontEnd from "../assets/certifications/meta-front-end.webp";
+
+const certifications = [
+  {
+    title: "DevOps Engineer Expert",
+    issuer: "Microsoft",
+    code: "AZ-400",
+    validity: "2023 - 2027",
+    image: azureDevOpsExpert,
+    href: "https://learn.microsoft.com/api/credentials/share/en-us/LuizGustavodaSilvaVasconcellos-1293/612E783D2FD20F8C?sharingId",
+  },
+  {
+    title: "Azure Administrator Associate",
+    issuer: "Microsoft",
+    code: "AZ-104",
+    validity: "2023 - 2027",
+    image: azureAdministrator,
+    href: "https://learn.microsoft.com/api/credentials/share/en-us/LuizGustavodaSilvaVasconcellos-1293/C0A9A9ED3C10167A?sharingId=BF898E5C3F4DBBF",
+  },
+  {
+    title: "Meta Front-End Developer",
+    issuer: "Meta",
+    code: "Coursera",
+    validity: "2024 - sem expiração",
+    image: metaFrontEnd,
+    href: "https://www.coursera.org/account/accomplishments/professional-cert/YJ58GVG6W24E",
+  },
+];
+
 export function Certification() {
   return (
-    <section id="certification" className="container max-w-5xl mx-auto py-6 md:py-8 lg:py-10">
-      <h2 className="font-bold text-3xl md:text-5xl mb-12">Certificações
-      </h2>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <a href="https://learn.microsoft.com/api/credentials/share/en-us/LuizGustavodaSilvaVasconcellos-1293/612E783D2FD20F8C?sharingId" target="_blank" rel="nofollow noopener noreferrer" className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 text-center hover:transform hover:scale-105 transition-transform duration-300 ease-in-out hover:cursor-pointer">
-          <img src="https://raw.githubusercontent.com/iamtheluiz/iamtheluiz/master/assets/microsoft-devops-engineer.png" alt="Azure DevOps Expert" className="w-8/12 m-auto mb-4" loading="lazy" decoding="async" />
-          <h3 className="text-2xl font-semibold leading-none tracking-tight mb-2">DevOps Engineer Expert</h3>
-          <h4 className="text-sm text-muted-foreground font-medium mb-2">Microsoft</h4>
-          <p className="text-sm text-muted-foreground">(Setembro de 2023 - Atualmente)</p>
-        </a>
-        <a href="https://learn.microsoft.com/api/credentials/share/en-us/LuizGustavodaSilvaVasconcellos-1293/C0A9A9ED3C10167A?sharingId=BF898E5C3F4DBBF" target="_blank" rel="nofollow noopener noreferrer" className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 text-center hover:transform hover:scale-105 transition-transform duration-300 ease-in-out hover:cursor-pointer">
-          <img src="https://raw.githubusercontent.com/iamtheluiz/iamtheluiz/master/assets/microsoft-azure-administrator.png" alt="Azure Administrator" className="w-8/12 m-auto mb-4" loading="lazy" decoding="async" />
-          <h3 className="text-2xl font-semibold leading-none tracking-tight mb-2">Azure Administrator</h3>
-          <h4 className="text-sm text-muted-foreground font-medium mb-2">Microsoft</h4>
-          <p className="text-sm text-muted-foreground">(Janeiro de 2023 - Atualmente)</p>
-        </a>
-        {/* Meta Front-End Developer */}
-        <a href="https://www.coursera.org/account/accomplishments/professional-cert/YJ58GVG6W24E" target="_blank" rel="nofollow noopener noreferrer" className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 text-center hover:transform hover:scale-105 transition-transform duration-300 ease-in-out hover:cursor-pointer">
-          <img src="https://raw.githubusercontent.com/iamtheluiz/iamtheluiz/master/assets/meta-front-end-developer.png" alt="Meta Front-End Developer" className="w-8/12 m-auto mb-4" loading="lazy" decoding="async" />
-          <h3 className="text-2xl font-semibold leading-none tracking-tight mb-2">Meta Front-End Developer</h3>
-          <h4 className="text-sm text-muted-foreground font-medium mb-2">Meta</h4>
-          <p className="text-sm text-muted-foreground">(Março de 2024 - Sem expiração)</p>
-        </a>
+    <section
+      id="certification"
+      aria-labelledby="certification-title"
+      className="container max-w-5xl mx-auto border-t border-gray-100 py-14 md:py-20"
+    >
+      <SectionHeading
+        id="certification-title"
+        title="Certificações"
+        description="Credenciais verificáveis da Microsoft e da Meta."
+      />
+
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {certifications.map((certification) => (
+          <a
+            key={certification.title}
+            href={certification.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col items-center rounded-2xl border bg-card p-6 text-center shadow-sm transition hover:border-cyan-700/40 hover:shadow-md motion-reduce:transition-none"
+          >
+            <img
+              src={certification.image}
+              alt=""
+              width={320}
+              height={320}
+              loading="lazy"
+              decoding="async"
+              className="h-24 w-24 object-contain"
+            />
+            <h3 className="mt-4 text-lg font-semibold leading-snug tracking-tight text-slate-950">
+              {certification.title}
+            </h3>
+            <p className="mt-1 text-sm font-medium text-gray-600">
+              {certification.issuer} · {certification.code}
+            </p>
+            <p className="mt-1 text-sm text-gray-500">
+              {certification.validity}
+            </p>
+            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-cyan-800 group-hover:underline group-hover:underline-offset-4">
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              Ver credencial
+            </span>
+          </a>
+        ))}
       </div>
-    </section >
-  )
+    </section>
+  );
 }

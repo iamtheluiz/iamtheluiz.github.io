@@ -1,72 +1,193 @@
 import { Github } from "lucide-react";
+import { SectionHeading } from "./SectionHeading";
+
+type Role = {
+  title: string;
+  period: string;
+  current?: boolean;
+  summary?: string;
+  bullets: string[];
+  tools?: string;
+};
+
+type Experience = {
+  company: string;
+  companyHref: string;
+  companyAriaLabel: string;
+  roles: Role[];
+  link?: {
+    href: string;
+    label: string;
+    ariaLabel: string;
+  };
+};
+
+const experiences: Experience[] = [
+  {
+    company: "TOTVS",
+    companyHref: "https://www.totvs.com/",
+    companyAriaLabel: "Site da TOTVS",
+    link: {
+      href: "https://github.com/luiz-s-vasconcellos",
+      label: "GitHub TOTVS",
+      ariaLabel: "GitHub TOTVS de Luiz Gustavo",
+    },
+    roles: [
+      {
+        title: "Analista de Frontend",
+        period: "Março de 2025 - Atualmente",
+        current: true,
+        summary:
+          "Desenvolvo e evoluo o PO UI, biblioteca de componentes Angular open source da TOTVS usada por aplicações corporativas. Atuo da API pública e documentação à compatibilidade e ao versionamento semântico.",
+        bullets: [
+          "Mantenho componentes e traduzo handoffs do Figma em APIs consistentes, com foco em acessibilidade e consistência visual.",
+          "Estruturei a estratégia de testes dos componentes, com testes unitários (Jasmine/TestBed, fakeAsync), integração, regressão e automatização E2E.",
+          "Reduzi o custo de renderização ao migrar animações SVG para keyframes CSS, melhorando a fluidez.",
+          "Atuo no fluxo de releases e na revisão de PRs, colaborando com a comunidade para manter a estabilidade da biblioteca.",
+        ],
+      },
+    ],
+  },
+  {
+    company: "Konia Tecnologia",
+    companyHref: "https://konia.com.br/",
+    companyAriaLabel: "Site da Konia Tecnologia",
+    roles: [
+      {
+        title: "DevOps Consultant",
+        period: "Março de 2022 - Janeiro de 2023",
+        bullets: [
+          "Criei o processo de entrega contínua de aplicações, padronizando pipelines em ambientes críticos e em migração.",
+          "Desenvolvi extensões para Azure DevOps que automatizaram a criação de work items e a extração de logs de auditoria.",
+          "Documentei processos de CI/CD e a adequação de ambientes TFS 2019 para Azure DevOps.",
+          "Implementei ferramentas de análise de código para validação da qualidade e segurança dos projetos.",
+        ],
+        tools: "Ferramentas: Docker, Kubernetes, Azure, SonarQube e Snyk.",
+      },
+      {
+        title: "Desenvolvedor Full Stack",
+        period: "Janeiro de 2023 - Janeiro de 2024",
+        bullets: [
+          "Desenvolvi SPAs em React e TypeScript e implementei telas para um sistema de entregas a partir de mockups.",
+          "Prestei sustentação de aplicativos móveis com React Native e criei processos de CI/CD no Azure DevOps para aplicações React e Angular.",
+          "Conduzi a criação de um projeto de análise de documentos com IA usando React, C#/ASP.NET, Azure OpenAI Services e Azure Cognitive Search.",
+        ],
+      },
+    ],
+  },
+];
 
 export function Work() {
   return (
-    <section id="experience" className="container max-w-5xl mx-auto py-6 md:py-8 lg:py-10">
-      <h2 className="font-bold text-3xl md:text-5xl mb-12">Experiência Profissional</h2>
-      <div className="relative pl-6 after:absolute after:inset-y-0 after:left-0 after:w-px after:bg-gray-500/20 dark:after:bg-gray-400/20 grid gap-10">
-        <div className="grid gap-1 relative">
-          <div className="aspect-square w-3 bg-gray-900 rounded-full absolute left-0 translate-x-[-29.5px] z-10 top-2 dark:bg-gray-50">
+    <section
+      id="experience"
+      aria-labelledby="experience-title"
+      className="container max-w-5xl mx-auto border-t border-gray-100 py-14 md:py-20"
+    >
+      <SectionHeading
+        id="experience-title"
+        title="Experiência Profissional"
+        description="Onde construí plataforma, produtos e pipelines, do código à entrega."
+      />
+
+      <div className="border-l border-gray-200 pl-8 md:pl-10">
+        {experiences.map((experience, experienceIndex) => (
+          <div
+            key={experience.company}
+            className={
+              experienceIndex === experiences.length - 1
+                ? "relative"
+                : "relative pb-12"
+            }
+          >
+            <span
+              aria-hidden="true"
+              className="absolute -left-[38px] top-1.5 h-3 w-3 rounded-full bg-cyan-700 ring-4 ring-white md:-left-[46px]"
+            />
+
+            <div className="space-y-8">
+              {experience.roles.map((role, roleIndex) => (
+                <div
+                  key={`${experience.company}-${role.title}`}
+                  className={
+                    roleIndex > 0
+                      ? "border-t border-gray-100 pt-8"
+                      : undefined
+                  }
+                >
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <h3 className="text-xl font-semibold tracking-tight text-slate-950">
+                      {role.title}
+                    </h3>
+                    <span aria-hidden="true" className="text-gray-400">
+                      ·
+                    </span>
+                    <a
+                      href={experience.companyHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={experience.companyAriaLabel}
+                      className="text-xl font-semibold tracking-tight text-cyan-800 underline decoration-cyan-700/30 underline-offset-4 transition-colors hover:decoration-cyan-700"
+                    >
+                      {experience.company}
+                    </a>
+                    {role.current && (
+                      <span className="ml-1 inline-flex items-center rounded-full border border-cyan-700/20 bg-cyan-50 px-2.5 py-0.5 text-xs font-medium text-cyan-800">
+                        Atual
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="mt-1 text-sm font-medium text-gray-500">
+                    {role.period}
+                  </p>
+
+                  {role.summary && (
+                    <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-gray-700 md:text-base">
+                      {role.summary}
+                    </p>
+                  )}
+
+                  <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-gray-600 marker:text-cyan-700/70">
+                    {role.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+
+                  {role.tools && (
+                    <p className="mt-4 text-sm text-gray-500">{role.tools}</p>
+                  )}
+
+                  {roleIndex === experience.roles.length - 1 &&
+                    experience.link && (
+                      <a
+                        href={experience.link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={experience.link.ariaLabel}
+                        className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-cyan-800 underline decoration-cyan-700/30 underline-offset-4 transition-colors hover:decoration-cyan-700"
+                      >
+                        <Github className="h-4 w-4" aria-hidden="true" />
+                        {experience.link.label}
+                      </a>
+                    )}
+                </div>
+              ))}
+            </div>
           </div>
-          <h3 className="text-xl font-medium">Analista de Frontend -
-            <a target="_blank" rel="noopener noreferrer" className="ml-2 text-cyan-700" href="https://www.totvs.com/" style={{ textDecoration: 'underline' }} aria-label="Site da TOTVS">TOTVS</a>
-          </h3>
-          <div className="text-gray-500 dark:text-gray-400">Março de 2025 - Atualmente
-          </div>
-          <div className="mt-2">
-            <p className="text-gray-500 text-sm">Desenvolvedor frontend focado na criação e manutenção de componentes reutilizáveis para o <a target="_blank" rel="noopener noreferrer" className="text-cyan-700 underline" href="https://po-ui.io/" aria-label="Site do PO-UI">PO UI</a>, contribuindo ativamente para uma biblioteca open source, baseada em Angular, usada por múltiplas aplicações corporativas.</p>
-            <h6 className="font-medium mt-4">Atuação:</h6>
-            <ul className="text-gray-500 text-sm list-disc pl-4">
-              <li>Desenvolvimento de novos componentes Angular, refinamento de componentes existentes, integração de handoffs do Figma e garantia de qualidade com testes unitários e E2E.</li>
-              <li>Tradução fiel de handoffs do Figma para componentes reutilizáveis, assegurando consistência visual e experiência do usuário em múltiplas plataformas.</li>
-              <li>Desenvolvimento extensivo de testes unitários e cenários de integração (Jasmine/TestBed, fakeAsync), além de práticas para facilitar testes de regressão e automatização E2E.</li>
-              <li>Participação no fluxo de releases, versionamento e publicação, revisão de PRs e trabalho colaborativo com a comunidade para manter estabilidade e evolução da biblioteca.</li>
-              <li>Refatoração de animações SVG para animações CSS (keyframes), reduzindo custo de renderização e melhorando fluidez.</li>
-            </ul>
-            <a target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-cyan-700 underline mt-4" href="https://github.com/luiz-s-vasconcellos" aria-label="GitHub TOTVS de Luiz Gustavo">
-              <Github className="w-4 h-4" />
-              GitHub TOTVS
-            </a>
-          </div>
-        </div>
-        <div className="grid gap-1 relative">
-          <div className="aspect-square w-3 bg-gray-900 rounded-full absolute left-0 translate-x-[-29.5px] z-10 top-2 dark:bg-gray-50">
-          </div>
-          <h3 className="text-xl font-medium">Desenvolvedor Full Stack -
-            <a target="_blank" rel="noopener noreferrer" className="ml-2 text-cyan-700" href="https://konia.com.br/" style={{ textDecoration: 'underline' }} aria-label="Site da Konia Tecnologia">Konia Tecnologia</a>
-          </h3>
-          <div className="text-gray-500 dark:text-gray-400">Janeiro de 2023 - Janeiro de 2024
-          </div>
-          <div className="mt-2">
-            <h6 className="font-medium">Responsabilidades Principais:</h6>
-            <ul className="text-gray-500 text-sm list-disc pl-4">
-              <li>Realizei o desenvolvimento de SPA’s usando React e TypeScript</li>
-              <li>Implementei telas e componentes baseado em Mockups para um sistema de entregas</li>
-              <li>Efetuei a sustentação de aplicativos para dispositivos móveis com React Native</li>
-              <li>Criei e corrigi processos de CI/CD no Azure DevOps para aplicações React e Angular</li>
-              <li>Conduzi a criação de um projeto com Inteligência Articial para análise de documentos com React, C#/ASP.NET, Azure OpenAI Services e Azure Cognitive Search</li>
-            </ul>
-          </div>
-        </div>
-        <div className="grid gap-1 relative">
-          <div className="aspect-square w-3 bg-gray-900 rounded-full absolute left-0 translate-x-[-29.5px] z-10 top-2 dark:bg-gray-50">
-          </div>
-          <h3 className="text-xl font-medium">DevOps -
-            <a target="_blank" rel="noopener noreferrer" className="ml-2 text-cyan-700" href="https://konia.com.br/" style={{ textDecoration: 'underline' }} aria-label="Site da Konia Tecnologia">Konia Tecnologia</a>
-          </h3>
-          <div className="text-gray-500 dark:text-gray-400">Março de 2022 - Janeiro de 2023</div>
-          <div className="mt-2">
-            <h6 className="font-medium">Responsabilidades Principais:</h6>
-            <ul className="text-gray-500 text-sm list-disc pl-4">
-              <li>Desenvolvi e adequei processos de CI/CD em ambientes críticos e em migração</li>
-              <li>Criei esteiras para gerar e publicar aplicativos feitos com React Native e Xamarin</li>
-              <li>Implementei ferramentas de análise de código para validação da qualidade e segurança de projetos</li>
-              <li>Realizei o atendimento de solicitações (chamados) com SLA em ambientes críticos</li>
-              <li>Automatizei a extração de logs de auditoria no Azure DevOps criando uma extensão</li>
-            </ul>
-          </div>
-        </div>
+        ))}
+      </div>
+
+      <div className="mt-10 flex flex-col gap-1.5 rounded-xl border border-gray-200/80 bg-gray-50/70 p-5 text-sm leading-relaxed text-gray-600 md:flex-row md:gap-4">
+        <p className="font-medium text-gray-800 md:w-56 md:shrink-0">
+          Janeiro de 2024 a março de 2025
+        </p>
+        <p>
+          Período também dedicado ao projeto autoral Ecos de Hermes e à
+          graduação em Gestão da Tecnologia da Informação (UNINTER, 2024 a
+          2026).
+        </p>
       </div>
     </section>
-  )
+  );
 }

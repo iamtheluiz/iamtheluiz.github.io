@@ -1,0 +1,178 @@
+import cinemaisImage from "../assets/projects/cinemais.webp";
+import ecosImage from "../assets/projects/ecos-de-hermes.webp";
+import eventosLogo from "../assets/projects/eventos-em-foco.webp";
+import ganttImage from "../assets/projects/gantt-organon.webp";
+import hydroImage from "../assets/projects/hydro-registry.webp";
+import taigaImage from "../assets/projects/taiga.webp";
+
+export type ProjectLinkKind = "site" | "github" | "youtube";
+
+export type ProjectLink = {
+  label: string;
+  href: string;
+  kind: ProjectLinkKind;
+  ariaLabel: string;
+};
+
+export type ProjectHighlight = {
+  text: string;
+  logo?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+};
+
+export type Project = {
+  slug: string;
+  name: string;
+  description: string;
+  tags: string[];
+  image: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageFit: "cover" | "contain";
+  featured: boolean;
+  highlight?: ProjectHighlight;
+  links: ProjectLink[];
+};
+
+export const projects: Project[] = [
+  {
+    slug: "ecos-de-hermes",
+    name: "Ecos de Hermes",
+    description:
+      "Projeto autoral de tecnologia e comunicação: vídeos curtos sobre geopolítica, economia e finanças com pipeline próprio em TypeScript, React Remotion e IA.",
+    tags: ["TypeScript", "React Remotion", "Inteligência Artificial"],
+    image: ecosImage,
+    imageAlt: "Símbolo do projeto Ecos de Hermes",
+    imageWidth: 460,
+    imageHeight: 460,
+    imageFit: "contain",
+    featured: true,
+    highlight: {
+      text: "14 mil inscritos e mais de 6 milhões de visualizações no canal Eventos em Foco.",
+      logo: {
+        src: eventosLogo,
+        alt: "Logo do canal Eventos em Foco",
+        width: 120,
+        height: 120,
+      },
+    },
+    links: [
+      {
+        label: "Canal no YouTube",
+        href: "https://www.youtube.com/@EventosEmFoco",
+        kind: "youtube",
+        ariaLabel: "Acessar canal Eventos em Foco no YouTube",
+      },
+    ],
+  },
+  {
+    slug: "cinemais",
+    name: "Cinemais",
+    description:
+      "Plataforma de gestão para cinemas e sessões de filmes, desenvolvida com React, TypeScript, Tailwind CSS e Express.",
+    tags: ["TypeScript", "React", "Tailwind CSS", "Express"],
+    image: cinemaisImage,
+    imageAlt: "Tela inicial do projeto Cinemais, com painel de gestão de cinemas",
+    imageWidth: 1200,
+    imageHeight: 681,
+    imageFit: "cover",
+    featured: true,
+    highlight: {
+      text: "Projeto apresentado no 20º CONTECSI, na USP.",
+    },
+    links: [
+      {
+        label: "Site",
+        href: "https://cinemais-admin.vercel.app/",
+        kind: "site",
+        ariaLabel: "Acessar site do projeto Cinemais",
+      },
+      {
+        label: "Repositório",
+        href: "https://github.com/iamtheluiz/cinemais-admin",
+        kind: "github",
+        ariaLabel: "Acessar repositório do projeto Cinemais",
+      },
+    ],
+  },
+  {
+    slug: "gantt-organon",
+    name: "Gantt Organon",
+    description:
+      "Site para criar cronogramas e exportá-los como imagem. Desenvolvido com React, TypeScript e Tailwind CSS.",
+    tags: ["TypeScript", "React", "Tailwind CSS"],
+    image: ganttImage,
+    imageAlt: "Tela do Gantt Organon com cronograma e tarefas",
+    imageWidth: 800,
+    imageHeight: 450,
+    imageFit: "cover",
+    featured: false,
+    links: [
+      {
+        label: "Site",
+        href: "https://iamtheluiz.github.io/gantt-organon",
+        kind: "site",
+        ariaLabel: "Acessar site do projeto Gantt Organon",
+      },
+      {
+        label: "Repositório",
+        href: "https://github.com/iamtheluiz/gantt-organon",
+        kind: "github",
+        ariaLabel: "Acessar repositório do projeto Gantt Organon",
+      },
+    ],
+  },
+  {
+    slug: "hydro-registry",
+    name: "Hydro Registry",
+    description:
+      "Site para cadastrar registros e hidrantes em um mapa interativo. Desenvolvido com React e Firebase.",
+    tags: ["TypeScript", "React", "Firebase"],
+    image: hydroImage,
+    imageAlt: "Tela inicial do Hydro Registry com mapa interativo",
+    imageWidth: 800,
+    imageHeight: 450,
+    imageFit: "cover",
+    featured: false,
+    links: [
+      {
+        label: "Site",
+        href: "https://hydro-register.web.app/",
+        kind: "site",
+        ariaLabel: "Acessar site do projeto Hydro Registry",
+      },
+      {
+        label: "Repositório",
+        href: "https://github.com/iamtheluiz/hydro-registry",
+        kind: "github",
+        ariaLabel: "Acessar repositório do projeto Hydro Registry",
+      },
+    ],
+  },
+  {
+    slug: "taiga",
+    name: "Taiga",
+    description:
+      "Aplicativo de reconhecimento de voz que executa comandos cadastrados, criado com React, Electron, .NET e TypeScript.",
+    tags: ["TypeScript", "Electron", "React", "C#"],
+    image: taigaImage,
+    imageAlt: "Tela do Taiga com lista de comandos de voz",
+    imageWidth: 800,
+    imageHeight: 509,
+    imageFit: "cover",
+    featured: false,
+    links: [
+      {
+        label: "Repositório",
+        href: "https://github.com/iamtheluiz/taiga",
+        kind: "github",
+        ariaLabel: "Acessar repositório do projeto Taiga",
+      },
+    ],
+  },
+];

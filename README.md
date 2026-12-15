@@ -1,50 +1,36 @@
-# React + TypeScript + Vite
+# Site pessoal de Luiz Gustavo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfólio profissional em pt-BR de Luiz Gustavo, Engenheiro de Plataforma e Developer Experience. O site reúne posicionamento, experiência, projetos, formação, certificações e contato, com identidade sóbria: fundo claro, tipografia firme, cinza/neutro e acento ciano discreto.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 18 + TypeScript
+- Vite 6
+- Tailwind CSS 3 + shadcn/ui (Radix Slot e `cva`)
+- lucide-react para ícones
 
-## Expanding the ESLint configuration
+## Como rodar
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+npm install
+npm run dev       # servidor local em http://localhost:5173
+npm run build     # gera dist/ com tsc -b && vite build
+npm run lint      # ESLint
+npm run check     # checagem de fumaça do dist/ (rodar após o build)
+npm run preview   # serve o dist/ localmente
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## Estrutura
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+- `src/components/`: seções e componentes visuais (`Intro`, `Work`, `Projects`, `Education`, `Certification`, `Contact`, `Navigation`).
+- `src/data/projects.ts`: dados dos projetos exibidos na vitrine.
+- `src/assets/`: imagens locais otimizadas de projetos e certificações.
+- `public/`: `CNAME`, `robots.txt`, `sitemap.xml`, `og-image.png`, `luiz-gustavo.jpg` e `favicon.png`.
+- `scripts/check-site.mjs`: confere domínio, metadados, arquivos públicos e conteúdo essencial no build.
+- `index.html`: metadados, Open Graph, Twitter Card e JSON-LD.
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+## Deploy
+
+Todo push em `master` dispara `.github/workflows/deploy-page.yaml`, que roda `npm ci`, lint, build, a checagem de fumaça e publica `dist/` no branch `gh-pages`. O domínio oficial é `https://luizvasconcellos.com.br/`, mantido também em `public/CNAME`.
+
+Não fazer force-push nem mexer em `develop` ou `gh-pages` manualmente.

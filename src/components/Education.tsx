@@ -1,48 +1,82 @@
+import { SectionHeading } from "./SectionHeading";
+
+const education = [
+  {
+    degree: "CST em Gestão da Tecnologia da Informação",
+    institution: "UNINTER - Centro Universitário Internacional",
+    period: "Março de 2024 - Setembro de 2026",
+    details: [
+      "Fundamentos de tecnologia da informação",
+      "Gestão de projetos e metodologias ágeis",
+      "Segurança da informação e governança de TI",
+      "Banco de dados e análise de dados",
+    ],
+  },
+  {
+    degree: "Bacharelado em Engenharia da Computação",
+    institution: "Universidade São Judas Tadeu",
+    period: "Janeiro de 2019 - Dezembro de 2023",
+    details: [
+      "Bolsista integral pelo programa 100% Universitário, com base em excelência no desempenho do vestibular de ingresso",
+      "Representante de turma em 2021, atuando como intermediário entre alunos e corpo docente para solucionar demandas acadêmicas e fortalecer a comunicação institucional",
+      "Média global: 94,78 / 100",
+    ],
+  },
+  {
+    degree: "Técnico em Informática para Internet",
+    institution: "ETEC - Centro Paula Souza",
+    period: "Janeiro de 2016 - Dezembro de 2018",
+    details: [
+      "Desenvolvimento de sistemas web com PHP, JavaScript, HTML e CSS",
+      "Lógica de programação e análise de sistemas",
+    ],
+  },
+];
+
 export function Education() {
   return (
-    <section id="education" className="container max-w-5xl mx-auto py-6 md:py-8 lg:py-10">
-      <h2 className="font-bold text-3xl md:text-5xl mb-12">Formação Acadêmica</h2>
-      <div className="relative pl-6 after:absolute after:inset-y-0 after:left-0 after:w-px after:bg-gray-500/20 dark:after:bg-gray-400/20 grid gap-10">
-        <div className="grid gap-1 relative">
-          <div className="aspect-square w-3 bg-gray-900 rounded-full absolute left-0 translate-x-[-29.5px] z-10 top-2 dark:bg-gray-50">
+    <section
+      id="education"
+      aria-labelledby="education-title"
+      className="container max-w-5xl mx-auto border-t border-gray-100 py-14 md:py-20"
+    >
+      <SectionHeading
+        id="education-title"
+        title="Formação Acadêmica"
+        description="Formação em engenharia, gestão e desenvolvimento de software."
+      />
+
+      <div className="border-l border-gray-200 pl-8 md:pl-10">
+        {education.map((item, index) => (
+          <div
+            key={item.degree}
+            className={
+              index === education.length - 1
+                ? "relative"
+                : "relative pb-12"
+            }
+          >
+            <span
+              aria-hidden="true"
+              className="absolute -left-[38px] top-1.5 h-3 w-3 rounded-full bg-cyan-700 ring-4 ring-white md:-left-[46px]"
+            />
+            <h3 className="text-xl font-semibold tracking-tight text-slate-950">
+              {item.degree}
+            </h3>
+            <p className="mt-1 text-base font-medium text-gray-800">
+              {item.institution}
+            </p>
+            <p className="mt-1 text-sm font-medium text-gray-500">
+              {item.period}
+            </p>
+            <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-gray-600 marker:text-cyan-700/70">
+              {item.details.map((detail) => (
+                <li key={detail}>{detail}</li>
+              ))}
+            </ul>
           </div>
-          <h3 className="text-xl font-medium">Gestão da Tecnologia da Informação</h3>
-          <h4 className="font-medium">UNINTER - Centro Universitário Internacional</h4>
-          <div className="text-gray-500 dark:text-gray-400">Março de 2024 - Atualmente
-          </div>
-          <ul className="text-gray-500 text-sm list-disc pl-4">
-            <li>Fundamentos de tecnologia da informação</li>
-            <li>Gestão de projetos e metodologias ágeis</li>
-            <li>Segurança da informação e governança de TI</li>
-            <li>Banco de dados e análise de dados</li>
-          </ul>
-        </div>
-        <div className="grid gap-1 relative">
-          <div className="aspect-square w-3 bg-gray-900 rounded-full absolute left-0 translate-x-[-29.5px] z-10 top-2 dark:bg-gray-50">
-          </div>
-          <h3 className="text-xl font-medium">Bacharelado em Engenharia da Computação</h3>
-          <h4 className="font-medium">Universidade São Judas Tadeu</h4>
-          <div className="text-gray-500 dark:text-gray-400">Janeiro de 2019 - Dezembro de 2023
-          </div>
-          <ul className="text-gray-500 text-sm list-disc pl-4">
-            <li>Bolsista integral pelo programa 100% Universitário, obtida com base em excelência no desempenho do vestibular de ingresso</li>
-            <li>Representante de turma em 2021, atuando como intermediário entre alunos e corpo docente para solucionar demandas acadêmicas e fortalecer a comunicação institucional</li>
-            <li>Média global: 94,78 / 100</li>
-          </ul>
-        </div>
-        <div className="grid gap-1 relative">
-          <div className="aspect-square w-3 bg-gray-900 rounded-full absolute left-0 translate-x-[-29.5px] z-10 top-2 dark:bg-gray-50">
-          </div>
-          <h3 className="text-xl font-medium">Técnico em Informática para Internet</h3>
-          <h4 className="font-medium">ETEC - Centro Paula Souza</h4>
-          <div className="text-gray-500 dark:text-gray-400">Janeiro de 2016 - Dezembro de 2018
-          </div>
-          <ul className="text-gray-500 text-sm list-disc pl-4">
-            <li>Desenvolvimento de sistemas web com PHP, JavaScript, HTML e CSS</li>
-            <li>Lógica de programação e análise de sistemas</li>
-          </ul>
-        </div>
+        ))}
       </div>
     </section>
-  )
+  );
 }
