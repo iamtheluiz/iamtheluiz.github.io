@@ -25,7 +25,7 @@ npm run preview   # serve o dist/ localmente
 - `src/components/`: seções e componentes visuais (`Intro`, `Work`, `Projects`, `Education`, `Certification`, `Contact`, `Navigation`).
 - `src/data/projects.ts`: dados dos projetos exibidos na vitrine.
 - `src/assets/`: imagens locais otimizadas de projetos e certificações.
-- `public/`: `CNAME`, `robots.txt`, `sitemap.xml`, `og-image.png`, `luiz-gustavo.jpg` e `favicon.png`.
+- `public/`: `CNAME`, `robots.txt`, `sitemap.xml`, `og-image.png`, `luiz-gustavo.webp` e `favicon.png`.
 - `scripts/check-site.mjs`: confere domínio, metadados, arquivos públicos e conteúdo essencial no build.
 - `index.html`: metadados, Open Graph, Twitter Card e JSON-LD.
 

@@ -54,7 +54,7 @@ assert.ok(ldMatch, "JSON-LD ausente no HTML.");
 const person = JSON.parse(ldMatch[1]);
 assert.equal(person["@type"], "Person");
 assert.equal(person.url, siteUrl);
-assert.equal(person.image, `${siteUrl}luiz-gustavo.jpg`);
+assert.equal(person.image, `${siteUrl}luiz-gustavo.webp`);
 assert.equal(person.jobTitle, "Analista de Frontend");
 assert.equal(person.worksFor.name, "TOTVS");
 assert.equal(
@@ -65,7 +65,7 @@ assert.equal(
 for (const file of [
   "CNAME",
   "og-image.png",
-  "luiz-gustavo.jpg",
+  "luiz-gustavo.webp",
   "robots.txt",
   "sitemap.xml",
 ]) {

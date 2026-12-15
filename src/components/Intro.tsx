@@ -16,12 +16,13 @@ export function Intro() {
       <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
         <div className="shrink-0">
           <img
-            src="/luiz-gustavo.jpg"
+            src="/luiz-gustavo.webp"
             alt="Foto de Luiz Gustavo"
             width={460}
             height={460}
             loading="eager"
             decoding="async"
+            {...{ fetchpriority: "high" }}
             className="h-36 w-36 rounded-full object-cover ring-1 ring-gray-200 ring-offset-4 ring-offset-background sm:h-44 sm:w-44 lg:h-60 lg:w-60"
           />
         </div>
