@@ -3,6 +3,7 @@ import ecosImage from "../assets/projects/ecos-de-hermes.webp";
 import eventosLogo from "../assets/projects/eventos-em-foco.webp";
 import ganttImage from "../assets/projects/gantt-organon.webp";
 import hydroImage from "../assets/projects/hydro-registry.webp";
+import poPokerImage from "../assets/projects/po-ui-poker.webp";
 import taigaImage from "../assets/projects/taiga.webp";
 
 export type ProjectLinkKind = "site" | "github" | "youtube";
@@ -40,6 +41,38 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "po-ui-poker",
+    name: "PO Poker",
+    description:
+      "Planning poker em tempo real com Angular, PO UI e Socket.IO: salas por link, votos ocultos até a revelação, acessibilidade AA/AAA e testes E2E. A demo gratuita pode levar alguns segundos para acordar.",
+    tags: ["Angular", "PO UI", "Socket.IO", "TypeScript"],
+    image: poPokerImage,
+    imageAlt:
+      "Tela inicial do PO Poker com o título “Menos achismo. Mais precisão.” e uma mesa de votação ao lado",
+    imageWidth: 1200,
+    imageHeight: 948,
+    imageFit: "cover",
+    featured: true,
+    highlight: {
+      text: "Projeto independente, não oficial do PO UI/TOTVS.",
+    },
+    links: [
+      {
+        label: "Abrir demo",
+        href: "https://po-ui-poker.onrender.com/",
+        kind: "site",
+        ariaLabel:
+          "Abrir demo do projeto PO Poker (pode levar alguns segundos para carregar)",
+      },
+      {
+        label: "Repositório",
+        href: "https://github.com/iamtheluiz/po-ui-poker",
+        kind: "github",
+        ariaLabel: "Acessar repositório do projeto PO Poker no GitHub",
+      },
+    ],
+  },
   {
     slug: "ecos-de-hermes",
     name: "Ecos de Hermes",

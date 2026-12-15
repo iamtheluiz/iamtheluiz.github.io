@@ -4,7 +4,10 @@ import { Button } from "./ui/button";
 const facts = [
   { icon: Building2, label: "TOTVS · PO UI open source" },
   { icon: MapPin, label: "São Paulo · Remoto" },
-  { icon: Languages, label: "Inglês C2" },
+  {
+    icon: Languages,
+    label: "Inglês: leitura e escuta, nível C2 (EF SET 72/100)",
+  },
 ];
 
 export function Intro() {
@@ -43,12 +46,16 @@ export function Intro() {
             </span>
           </h1>
 
-          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-gray-600 md:text-base">
-            Design system é infraestrutura. Trabalho nessa camada: no PO UI, a
-            biblioteca open source da TOTVS em Angular, desenvolvo componentes
-            usados por múltiplas aplicações corporativas, do handoff do Figma à
-            API pública, passando por testes, acessibilidade e custo de
-            renderização.
+          <p className="mt-5 max-w-2xl text-[15px] font-medium leading-relaxed text-gray-700 md:text-base">
+            Atuo no PO UI, a biblioteca open source de componentes Angular da
+            TOTVS. Cargo formal: Analista de Frontend (TOTVS, desde mar/2025).
+          </p>
+
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-gray-600 md:text-base">
+            Design system é infraestrutura. Trabalho nessa camada: desenvolvo
+            componentes usados por múltiplas aplicações corporativas, do
+            handoff do Figma à API pública, passando por testes, acessibilidade
+            e custo de renderização.
           </p>
 
           <ul
@@ -60,13 +67,13 @@ export function Intro() {
               return (
                 <li
                   key={fact.label}
-                  className="inline-flex items-center gap-2 rounded-full border border-gray-200/80 bg-gray-50/70 px-3 py-1.5 text-sm font-medium text-gray-700"
+                  className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-gray-200/80 bg-gray-50/70 px-3 py-1.5 text-sm font-medium leading-snug text-gray-700"
                 >
                   <Icon
-                    className="h-4 w-4 text-cyan-700"
+                    className="h-4 w-4 shrink-0 text-cyan-700"
                     aria-hidden="true"
                   />
-                  {fact.label}
+                  <span>{fact.label}</span>
                 </li>
               );
             })}

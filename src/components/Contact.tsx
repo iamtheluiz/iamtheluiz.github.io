@@ -20,8 +20,8 @@ export function Contact() {
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 md:text-lg">
           Estou em São Paulo, com preferência por trabalho remoto, e tenho
-          inglês C2. Você pode falar comigo por email ou me encontrar no
-          LinkedIn e no GitHub.
+          inglês para leitura e escuta, nível C2 (EF SET 72/100). Você pode
+          falar comigo por email ou me encontrar no LinkedIn e no GitHub.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
