@@ -1,6 +1,18 @@
-# Site pessoal de Luiz Gustavo
+# Portfólio de Luiz Gustavo
 
-Portfólio profissional em pt-BR de Luiz Gustavo, Engenheiro de Plataforma e Developer Experience. O site reúne posicionamento, experiência, projetos, formação, certificações e contato, com identidade sóbria: fundo claro, tipografia firme, cinza/neutro e acento ciano discreto.
+Código do meu site pessoal: [luizvasconcellos.com.br](https://luizvasconcellos.com.br/).
+
+## Propósito
+
+O site existe para apresentar, em poucos minutos, quem eu sou e o que eu construo. Ele reúne trajetória profissional, projetos autorais, formação, certificações e contato em um só lugar, para recrutadores, equipes de engenharia e qualquer pessoa interessada no meu trabalho.
+
+Mais do que listar tecnologias, ele procura mostrar decisões e bastidores. O estudo de caso do PO UI explica o que mudou na biblioteca, no portal e na experiência de quem desenvolve, com capturas reais e links para o histórico público.
+
+## O que você encontra
+
+- **Home (`/`)**: resumo profissional, experiência, vitrine das entregas no PO UI, projetos em destaque, formação, certificações e contato.
+- **Estudo de caso (`/po-ui/`)**: detalhes das entregas no PO UI, como o `po-timepicker`, o tamanho por nível de acessibilidade, Angular 22, previews ao vivo, busca global e tema Evo.
+- **Currículo em PDF**: versão de uma página em `public/curriculo-luiz-gustavo.pdf`.
 
 ## Stack
 
@@ -24,7 +36,7 @@ npm run preview   # serve o dist/ localmente
 ## Estrutura
 
 - `src/components/`: seções e componentes visuais (`Intro`, `Work`, `PoUiShowcase`, `Projects`, `Education`, `Certification`, `Contact`, `Navigation`) e a página de detalhes `PoUiDetail`.
-- `po-ui.html` e `src/po-ui.tsx`: entrada da página `/po-ui/`, com o estudo de caso do PO UI (po-timepicker, acessibilidade em escala, Angular 22, portal e tema) e metadados próprios.
+- `po-ui.html` e `src/po-ui.tsx`: entrada da página `/po-ui/`, com o estudo de caso do PO UI e metadados próprios.
 - `src/data/projects.ts`: dados dos projetos exibidos na vitrine.
 - `src/lib/tenure.ts`: período e tempo em cada cargo a partir de mês/ano; o cargo sem data de fim usa o mês atual e a diferença em meses não conta o mês inicial duas vezes.
 - `src/prerender.tsx` e `scripts/prerender.mjs`: pré-renderizam a home e a página `/po-ui/` no build, para que o conteúdo essencial exista no HTML sem depender de JavaScript.
