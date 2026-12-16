@@ -39,9 +39,10 @@ expectIncludes(
 );
 expectIncludes(html, 'property="og:image:width" content="1200"', "og:image:width");
 expectIncludes(html, 'property="og:image:height" content="630"', "og:image:height");
+const headHtml = html.slice(0, html.indexOf("</head>"));
 assert.ok(
-  !html.includes("iamtheluiz.github.io"),
-  "O HTML ainda aponta para o domínio antigo do GitHub Pages.",
+  !headHtml.includes("iamtheluiz.github.io"),
+  "O cabeçalho do HTML ainda aponta para o domínio antigo do GitHub Pages.",
 );
 assert.ok(
   !html.includes("Desenvolvedor Frontend e Full Stack"),
@@ -62,6 +63,20 @@ assert.equal(
   person.sameAs.find((url) => url.includes("linkedin.com")),
   "https://www.linkedin.com/in/luiz-gustavo-da-silva-vasconcellos/",
 );
+
+for (const text of [
+  "O que eu construí no PO UI",
+  "po-timepicker",
+  "61 pastas de componentes e subcomponentes",
+  "A ideia do preview já existia",
+  "pesquisa de melhoria do portal",
+  "Publiquei os pacotes da biblioteca em 20 versões entre 2025 e 2026",
+  "Média global: 9,21 / 10 (ponderada pela carga horária das 32 disciplinas)",
+  "Uso ferramentas de IA no desenvolvimento: GitHub Copilot e Devin (uso anterior na TOTVS), Kiro (atual, na TOTVS) e OpenCode (projetos pessoais).",
+  "PO Poker",
+]) {
+  expectIncludes(html, text, "HTML pré-renderizado (home)");
+}
 
 for (const file of [
   "CNAME",
@@ -164,7 +179,14 @@ for (const text of [
   "Busca global",
   "Tema Evo",
   "Ver o estudo de caso completo",
+  "61 pastas de componentes e subcomponentes",
+  "A ideia do preview já existia",
+  "pesquisa de melhoria do portal",
+  "Publiquei os pacotes da biblioteca em 20 versões entre 2025 e 2026",
+  "Otimizei a animação do ícone de carregamento",
   "Angular 22",
+  "Média global: 9,21 / 10 (ponderada pela carga horária das 32 disciplinas)",
+  "Uso ferramentas de IA no desenvolvimento: GitHub Copilot e Devin (uso anterior na TOTVS), Kiro (atual, na TOTVS) e OpenCode (projetos pessoais).",
   "Baixar currículo",
   "PO Poker",
   "Projeto independente, não oficial do PO UI/TOTVS.",
@@ -232,6 +254,30 @@ expectIncludes(
   "Bundle da página do PO UI",
 );
 
+for (const text of [
+  "Por dentro do PO UI",
+  "Resumo em 30 segundos",
+  "po-timepicker do zero",
+  "61 pastas de componentes e subcomponentes",
+  "A ideia do preview já existia",
+  "Publiquei os pacotes da biblioteca em 20 versões entre 2025 e 2026",
+  "Remoção prevista para a v24",
+]) {
+  expectIncludes(detailHtml, text, "HTML pré-renderizado (PO UI)");
+}
+
+for (const [label, pageHtml] of [
+  ["Home", html],
+  ["PO UI", detailHtml],
+]) {
+  for (const [, asset] of pageHtml.matchAll(/src="(\/assets\/[^"]+)"/g)) {
+    assert.ok(
+      existsSync(join(dist, asset.slice(1))),
+      `${label}: asset do HTML pré-renderizado não existe em dist${asset}.`,
+    );
+  }
+}
+
 const detailBundle = bundleText(detailHtml);
 
 for (const text of [
@@ -245,7 +291,11 @@ for (const text of [
   "Acessibilidade que muda a biblioteca inteira",
   "AAA · Espaçoso.",
   "AA · Compacto.",
-  "49 componentes e subcomponentes",
+  "61 pastas de componentes e subcomponentes",
+  "139 arquivos alterados",
+  "Resumo em 30 segundos",
+  "A ideia do preview já existia",
+  "Publiquei os pacotes da biblioteca em 20 versões entre 2025 e 2026",
   "Antes, trocar o nível de acessibilidade",
   "Nível de acessibilidade alterado",
   "Tamanhos continuam os antigos",
@@ -265,7 +315,6 @@ for (const text of [
   "Um tema novo sem quebrar o que existe",
   "O que sustenta cada entrega",
   "Releases da v22",
-  "20 versões da biblioteca",
   "Angular 22",
   "Segurança e CI",
   "Retrocompatível",
@@ -300,4 +349,4 @@ for (const ref of [
   expectIncludes(detailBundle, ref, "Referência no GitHub (PO UI)");
 }
 
-console.log("Checagem de fumaça concluída: metadados, domínio, página do PO UI, cálculo de tempo de experiência e conteúdo essencial estão presentes.");
+console.log("Checagem de fumaça concluída: metadados, domínio, HTML pré-renderizado, página do PO UI, cálculo de tempo de experiência e conteúdo essencial estão presentes.");

@@ -10,7 +10,7 @@
     />
     <meta
       name="description"
-      content="Currículo de Luiz Gustavo da Silva Vasconcellos, Analista de Frontend na TOTVS e desenvolvedor no PO UI."
+      content="Currículo de Luiz Gustavo da Silva Vasconcellos, Analista de Frontend na TOTVS atuando em engenharia de plataforma e Developer Experience no PO UI."
     />
     <style>
       @page {
@@ -32,15 +32,15 @@
         background: #ffffff;
         color: #0f172a;
         font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-        font-size: 9pt;
-        line-height: 1.35;
+        font-size: 9.5pt;
+        line-height: 1.28;
       }
 
       .page {
         width: 210mm;
         min-height: 297mm;
         margin: 0 auto;
-        padding: 10mm 14mm 8mm;
+        padding: 7mm 14mm 5mm;
         background: #ffffff;
       }
 
@@ -90,8 +90,8 @@
 
       .contact {
         margin-top: 5px;
-        font-size: 8.4pt;
-        line-height: 1.45;
+        font-size: 8.5pt;
+        line-height: 1.42;
         color: #334155;
       }
 
@@ -103,7 +103,7 @@
       }
 
       section {
-        margin-top: 6px;
+        margin-top: 3px;
       }
 
       h2 {
@@ -135,23 +135,30 @@
       h3 {
         margin: 0;
         color: #0f172a;
-        font-size: 9.6pt;
+        font-size: 9.8pt;
         font-weight: 700;
         line-height: 1.3;
+      }
+
+      .scope {
+        margin-top: 1px;
+        color: #0e7490;
+        font-size: 8.6pt;
+        font-weight: 600;
       }
 
       .date,
       .stack {
         flex-shrink: 0;
         color: #475569;
-        font-size: 8.4pt;
+        font-size: 8.5pt;
         font-weight: 600;
         white-space: nowrap;
       }
 
       .muted {
         color: #475569;
-        font-size: 8.4pt;
+        font-size: 8.5pt;
         font-weight: 500;
       }
 
@@ -165,7 +172,7 @@
       }
 
       li {
-        margin-bottom: 1.5px;
+        margin-bottom: 0.8px;
         padding-left: 1px;
       }
 
@@ -231,9 +238,13 @@
           <a href="mailto:luiz.s.vasconcellos@gmail.com"
             >luiz.s.vasconcellos@gmail.com</a
           >
-          ·
+          <br />
           <a href="https://luizvasconcellos.com.br/"
             >luizvasconcellos.com.br</a
+          >
+          ·
+          <a href="https://luizvasconcellos.com.br/po-ui/"
+            >Estudo de caso PO UI: luizvasconcellos.com.br/po-ui</a
           >
           <br />
           <a
@@ -248,11 +259,10 @@
       <section>
         <h2>Resumo</h2>
         <p>
-          Analista de Frontend na TOTVS, atuando no PO UI, biblioteca open
-          source de componentes Angular. Trabalho da API pública e documentação
-          à compatibilidade, testes, acessibilidade e custo de renderização.
-          Antes, DevOps e desenvolvimento full stack na Konia. Foco em
-          engenharia de plataforma e Developer Experience.
+          Analista de Frontend na TOTVS, atuando em engenharia de plataforma e
+          Developer Experience (DevEx) no PO UI, biblioteca open source de
+          componentes Angular; foco em Design Systems e ferramentas para
+          desenvolvedores.
         </p>
       </section>
 
@@ -264,36 +274,37 @@
             <h3>Analista de Frontend · TOTVS</h3>
             <span class="date">mar/2025 – atual</span>
           </div>
+          <p class="scope">
+            Engenharia de Plataforma e Developer Experience · PO UI (open
+            source)
+          </p>
           <ul>
             <li>
-              Levei o projeto ao Angular 22 e implementei no portal previews ao
-              vivo, busca global e tema Evo retrocompatível.
+              Evoluo o PO UI, biblioteca open source de componentes Angular da
+              TOTVS: API pública, documentação, compatibilidade, versionamento
+              semântico e revisão de PRs. Publiquei os pacotes da biblioteca em
+              20 versões entre 2025 e 2026.
             </li>
             <li>
-              Implementei o po-timepicker do zero: seletor em colunas, teclado,
-              leitor de tela, validação e testes.
+              Implementei o po-timepicker do zero (2 componentes, 8 exemplos,
+              v21.9.0): seletor em colunas, teclado, leitor de tela, 12h/24h,
+              segundos, validação e testes.
             </li>
             <li>
-              Ajustei o tamanho de componentes e subcomponentes ao nível de
-              acessibilidade (AA/AAA), sem recarregar a página.
+              Implementei o tamanho automático de componentes por nível de
+              acessibilidade (AA/AAA) em 61 pastas de componentes e
+              subcomponentes, sem recarregar a página.
             </li>
             <li>
-              Desenvolvo e evoluo o PO UI, biblioteca open source de componentes
-              Angular da TOTVS, da API pública e documentação à compatibilidade,
-              versionamento semântico, releases e revisão de PRs.
+              Levei o projeto ao Angular 22 e entreguei no portal previews ao
+              vivo (ideia já existente, confirmada como dor do usuário em
+              pesquisa), busca global e novo tema padrão (Evo) retrocompatível.
             </li>
             <li>
-              Mantenho componentes e traduzo handoffs do Figma em APIs
-              consistentes, com foco em acessibilidade e consistência visual.
-            </li>
-            <li>
-              Estruturei a estratégia de testes dos componentes: unitários com
-              Jasmine/TestBed e fakeAsync, integração, regressão e automação
-              E2E.
-            </li>
-            <li>
-              Reduzi o custo de renderização ao migrar animações SVG para
-              keyframes CSS, melhorando a fluidez.
+              Estruturei a estratégia de testes (Jasmine/TestBed, fakeAsync,
+              integração, regressão e E2E) e otimizei a animação do ícone de
+              carregamento, de SVG animado para keyframe CSS, com menor custo de
+              renderização.
             </li>
           </ul>
         </div>
@@ -309,10 +320,10 @@
               sistema de entregas a partir de mockups.
             </li>
             <li>
-              Prestei sustentação de aplicativos móveis com React Native, criei
-              processos de CI/CD no Azure DevOps para React e Angular e atuei
-              em projeto de análise de documentos com IA (React, C#/ASP.NET,
-              Azure OpenAI).
+              Prestei sustentação de apps móveis com React Native, criei CI/CD
+              no Azure DevOps para React e Angular e conduzi a criação de um
+              projeto de análise de documentos com IA (React, C#/ASP.NET, Azure
+              OpenAI).
             </li>
           </ul>
         </div>
@@ -338,9 +349,6 @@
               qualidade e segurança dos projetos.
             </li>
           </ul>
-          <p class="tools">
-            Ferramentas: Docker, Kubernetes, Azure, SonarQube e Snyk.
-          </p>
         </div>
       </section>
 
@@ -377,10 +385,9 @@
             <span class="date">jan/2024 – mar/2025</span>
           </div>
           <p class="desc">
-            Projeto autoral de tecnologia e comunicação: vídeos curtos sobre
-            geopolítica, economia e finanças com pipeline próprio em
-            TypeScript, React Remotion e IA. Canal Eventos em Foco: 14 mil
-            inscritos e mais de 6 milhões de visualizações.
+            Projeto autoral: vídeos curtos de geopolítica, economia e finanças
+            com pipeline em TypeScript, React Remotion e IA. Canal Eventos em
+            Foco: 14 mil inscritos e mais de 6 milhões de visualizações.
             <a href="https://www.youtube.com/@EventosEmFoco"
               >youtube.com/@EventosEmFoco</a
             >
@@ -411,11 +418,11 @@
         <div class="entry">
           <div class="entry-head">
             <h3>Bacharelado em Engenharia da Computação</h3>
-            <span class="date">2019 – 2023</span>
+            <span class="date">jan/2019 – dez/2023</span>
           </div>
           <p class="org">
-            Universidade São Judas Tadeu (USJ) · bolsa integral · média global
-            94,78/100
+            USJ · bolsa integral (100% Universitário) · representante de turma
+            em 2021 · média 94,78/100
           </p>
         </div>
         <div class="entry">
@@ -423,7 +430,9 @@
             <h3>CST em Gestão da Tecnologia da Informação</h3>
             <span class="date">mar/2024 – set/2026</span>
           </div>
-          <p class="org">UNINTER – Centro Universitário Internacional</p>
+          <p class="org">
+            UNINTER – Centro Universitário Internacional · média ponderada 9,21/10
+          </p>
         </div>
       </section>
 
@@ -445,17 +454,20 @@
       <section>
         <h2>Competências e idiomas</h2>
         <p class="line">
-          <strong>Plataforma e frontend:</strong> Angular, TypeScript, React,
-          Design Systems, acessibilidade, Storybook, Figma.
+          <strong>Plataforma e frontend:</strong> Platform Engineering, DevEx,
+          Design Systems, Angular, TypeScript, React.
         </p>
         <p class="line">
-          <strong>Qualidade e entrega:</strong> testes automatizados (Jasmine,
-          Jest, Cypress), performance web, CI/CD, Azure DevOps, Docker,
-          Kubernetes.
+          <strong>Qualidade e entrega:</strong> testes (Jasmine, Jest, Cypress),
+          CI/CD, GitHub Actions, Azure DevOps, Docker, Kubernetes.
         </p>
         <p class="line">
           <strong>Backend e cloud:</strong> Node.js, .NET, Azure, AWS, SQL,
           Python.
+        </p>
+        <p class="line">
+          <strong>Ferramentas de IA no desenvolvimento:</strong> GitHub Copilot e Devin (uso
+          anterior na TOTVS), Kiro (atual, na TOTVS) e OpenCode (pessoal).
         </p>
         <p class="line">
           <strong>Idiomas:</strong> português nativo · inglês: leitura e

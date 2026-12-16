@@ -21,7 +21,7 @@ const highlights = [
   {
     id: "previews",
     title: "Previews ao vivo",
-    text: "Os componentes aparecem funcionando na própria lista. Dá para alternar entre grade e lista.",
+    text: "Os componentes aparecem funcionando direto na grade ou na lista. A ideia do preview já existia e foi confirmada como dor do usuário em pesquisa de melhoria do portal.",
     image: previewsCard,
     imageWidth: 1158,
     imageHeight: 772,

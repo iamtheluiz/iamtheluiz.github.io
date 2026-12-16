@@ -44,11 +44,12 @@ const experiences: Experience[] = [
         summary:
           "Desenvolvo e evoluo o PO UI, biblioteca de componentes Angular open source da TOTVS usada por aplicações corporativas. Atuo da API pública e documentação à compatibilidade e ao versionamento semântico.",
         bullets: [
-          "Levei o projeto ao Angular 22, construí o po-timepicker do zero e implementei melhorias no portal: previews ao vivo, busca global e tema Evo com retrocompatibilidade.",
-          "Mantenho componentes e traduzo handoffs do Figma em APIs consistentes, com foco em acessibilidade em escala: no nível AA, o tamanho dos componentes se ajusta sem recarregar a página.",
-          "Estruturei a estratégia de testes dos componentes, com testes unitários (Jasmine/TestBed, fakeAsync), integração, regressão e automatização E2E.",
-          "Reduzi o custo de renderização ao migrar animações SVG para keyframes CSS, melhorando a fluidez.",
-          "Atuo no fluxo de releases e na revisão de PRs, colaborando com a comunidade para manter a estabilidade da biblioteca.",
+          "Levei o projeto ao Angular 22 e entreguei no portal previews ao vivo, busca global e o novo tema padrão Evo, retrocompatível. A ideia do preview já existia e foi confirmada como dor do usuário em pesquisa de melhoria do portal.",
+          "Implementei o po-timepicker do zero e o tamanho automático de componentes por nível de acessibilidade (AA/AAA) em 61 pastas de componentes e subcomponentes, sem recarregar a página.",
+          "Publiquei os pacotes da biblioteca em 20 versões entre 2025 e 2026 e atuo na API pública, documentação e revisão de PRs com a comunidade.",
+          "Estruturei a estratégia de testes dos componentes (Jasmine/TestBed, fakeAsync, integração, regressão e E2E).",
+          "Otimizei a animação do ícone de carregamento, migrando de SVG animado (animateTransform) para keyframe CSS, com menor custo de renderização.",
+          "Uso ferramentas de IA no desenvolvimento: GitHub Copilot e Devin (uso anterior na TOTVS), Kiro (atual, na TOTVS) e OpenCode (projetos pessoais).",
         ],
       },
     ],
@@ -58,6 +59,16 @@ const experiences: Experience[] = [
     companyHref: "https://konia.com.br/",
     companyAriaLabel: "Site da Konia Tecnologia",
     roles: [
+      {
+        title: "Desenvolvedor Full Stack",
+        start: { year: 2023, month: 1 },
+        end: { year: 2024, month: 1 },
+        bullets: [
+          "Desenvolvi SPAs em React e TypeScript e implementei telas para um sistema de entregas a partir de mockups.",
+          "Prestei sustentação de aplicativos móveis com React Native e criei processos de CI/CD no Azure DevOps para aplicações React e Angular.",
+          "Conduzi a criação de um projeto de análise de documentos com IA usando React, C#/ASP.NET, Azure OpenAI Services e Azure Cognitive Search.",
+        ],
+      },
       {
         title: "DevOps Consultant",
         start: { year: 2022, month: 3 },
@@ -69,16 +80,6 @@ const experiences: Experience[] = [
           "Implementei ferramentas de análise de código para validação da qualidade e segurança dos projetos.",
         ],
         tools: "Ferramentas: Docker, Kubernetes, Azure, SonarQube e Snyk.",
-      },
-      {
-        title: "Desenvolvedor Full Stack",
-        start: { year: 2023, month: 1 },
-        end: { year: 2024, month: 1 },
-        bullets: [
-          "Desenvolvi SPAs em React e TypeScript e implementei telas para um sistema de entregas a partir de mockups.",
-          "Prestei sustentação de aplicativos móveis com React Native e criei processos de CI/CD no Azure DevOps para aplicações React e Angular.",
-          "Conduzi a criação de um projeto de análise de documentos com IA usando React, C#/ASP.NET, Azure OpenAI Services e Azure Cognitive Search.",
-        ],
       },
     ],
   },

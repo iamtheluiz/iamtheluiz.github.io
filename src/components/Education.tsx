@@ -10,6 +10,7 @@ const education = [
       "Gestão de projetos e metodologias ágeis",
       "Segurança da informação e governança de TI",
       "Banco de dados e análise de dados",
+      "Média global: 9,21 / 10 (ponderada pela carga horária das 32 disciplinas)",
     ],
   },
   {

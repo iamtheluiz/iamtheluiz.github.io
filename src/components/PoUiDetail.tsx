@@ -358,9 +358,45 @@ export function PoUiDetail() {
         </header>
 
         <section
+          aria-labelledby="resumo-title"
+          className="container max-w-5xl mx-auto pt-10 md:pt-14"
+        >
+          <div className="rounded-2xl border border-gray-200 bg-gray-50/70 p-5 md:p-6">
+            <h2
+              id="resumo-title"
+              className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-800"
+            >
+              Resumo em 30 segundos
+            </h2>
+            <ul className="mt-4 grid gap-3 md:grid-cols-3">
+              <li className="rounded-xl border border-gray-200 bg-white p-4 text-sm leading-relaxed text-gray-700">
+                <span className="font-semibold text-slate-950">
+                  po-timepicker do zero.
+                </span>{" "}
+                Dois componentes, oito exemplos e testes; entrou na v21.9.0.
+              </li>
+              <li className="rounded-xl border border-gray-200 bg-white p-4 text-sm leading-relaxed text-gray-700">
+                <span className="font-semibold text-slate-950">
+                  Acessibilidade sem recarregar.
+                </span>{" "}
+                O tamanho acompanha os níveis AA e AAA em 61 pastas de
+                componentes e subcomponentes, na hora.
+              </li>
+              <li className="rounded-xl border border-gray-200 bg-white p-4 text-sm leading-relaxed text-gray-700">
+                <span className="font-semibold text-slate-950">
+                  Angular 22 e portal.
+                </span>{" "}
+                Previews ao vivo, busca global, tema Evo retrocompatível e 20
+                versões publicadas entre 2025 e 2026.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section
           id="timepicker"
           aria-labelledby="timepicker-title"
-          className="container max-w-5xl mx-auto py-14 md:py-20"
+          className="container max-w-5xl mx-auto pb-14 pt-10 md:pb-20 md:pt-14"
         >
           <SectionIntro
             eyebrow="01 · Para quem usa"
@@ -570,9 +606,10 @@ po-button[p-size='small'] .po-button { ... }`}</code>
             </div>
 
             <p className="mt-5 text-sm leading-relaxed text-gray-500">
-              A mudança alcançou 49 componentes e subcomponentes da biblioteca e
-              entrou na versão 21.6.0, em março de 2026. No po-style, a
-              refatoração de estilos removeu 497 linhas e somou 235.
+              A mudança alcançou 61 pastas de componentes e subcomponentes da
+              biblioteca, em 139 arquivos alterados, e entrou na versão 21.6.0,
+              em março de 2026. No po-style, a refatoração de estilos removeu
+              497 linhas e somou 235.
             </p>
             <SourceNote items={sourceRefs.accessibility} className="mt-3" />
           </div>
@@ -590,6 +627,13 @@ po-button[p-size='small'] .po-button { ... }`}</code>
               title="O componente aparece funcionando"
               lead="A lista de componentes virou uma vitrine: cada cartão roda um exemplo real, sem precisar abrir a página de documentação."
             />
+
+            <p className="mt-6 max-w-3xl rounded-xl border border-cyan-700/15 bg-cyan-50/50 px-4 py-3 text-sm leading-relaxed text-gray-700">
+              A ideia do preview já existia; a pesquisa de melhoria do portal
+              confirmou que não ver o que cada componente faz era uma dor do
+              usuário. A busca global veio do mesmo pedido de encontrar
+              informações com mais rapidez.
+            </p>
 
             <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
               <figure>
@@ -791,8 +835,9 @@ po-button[p-size='small'] .po-button { ... }`}</code>
                   </h3>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                  Publiquei 20 versões da biblioteca entre 2025 e 2026. A v22
-                  teve prévia, duas candidatas e versão estável em 2026:
+                  Publiquei os pacotes da biblioteca em 20 versões entre 2025 e
+                  2026. A v22 teve prévia, duas candidatas e versão estável em
+                  2026:
                 </p>
                 <ol className="mt-3 flex flex-wrap gap-1.5 text-xs font-medium text-slate-700">
                   {v22Releases.map((release) => (
