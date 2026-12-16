@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import ts from "typescript";
 
 const root = process.cwd();
 const dist = join(root, "dist");
@@ -91,32 +92,78 @@ expectIncludes(
   `Sitemap: ${siteUrl}sitemap.xml`,
   "robots.txt",
 );
-expectIncludes(
-  readFileSync(join(dist, "sitemap.xml"), "utf8"),
-  `<loc>${siteUrl}</loc>`,
-  "sitemap.xml",
-);
+const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
+expectIncludes(sitemap, `<loc>${siteUrl}</loc>`, "sitemap.xml");
+expectIncludes(sitemap, `<loc>${siteUrl}po-ui/</loc>`, "sitemap.xml (PO UI)");
 assert.ok(
   statSync(join(dist, "og-image.png")).size > 20000,
   "og-image.png parece incompleta.",
 );
 
-const assetsDir = join(dist, "assets");
-const bundleName = readdirSync(assetsDir).find((file) =>
-  /^index-.*\.js$/.test(file),
+const tenureJs = ts.transpileModule(
+  readFileSync(join(root, "src/lib/tenure.ts"), "utf8"),
+  {
+    compilerOptions: {
+      module: ts.ModuleKind.ESNext,
+      target: ts.ScriptTarget.ES2020,
+    },
+  },
+).outputText;
+const tenure = await import(
+  `data:text/javascript;base64,${Buffer.from(tenureJs).toString("base64")}`
 );
-assert.ok(bundleName, "Bundle JavaScript não encontrado em dist/assets.");
-const bundle = readFileSync(join(assetsDir, bundleName), "utf8");
+assert.equal(
+  tenure.tenureLabel({ year: 2025, month: 3 }, undefined, new Date(2026, 11, 16)),
+  "1 ano e 9 meses",
+  "Tempo no cargo atual",
+);
+assert.equal(
+  tenure.tenureLabel({ year: 2022, month: 3 }, { year: 2023, month: 1 }),
+  "10 meses",
+  "Tempo no DevOps Consultant",
+);
+assert.equal(
+  tenure.tenureLabel({ year: 2023, month: 1 }, { year: 2024, month: 1 }),
+  "1 ano",
+  "Tempo no Desenvolvedor Full Stack",
+);
+assert.equal(tenure.formatTenure(0), "menos de 1 mês");
+assert.equal(tenure.formatTenure(1), "1 mês");
+assert.equal(tenure.formatTenure(13), "1 ano e 1 mês");
+assert.equal(
+  tenure.periodLabel({ year: 2025, month: 3 }),
+  "Março de 2025 - Atualmente",
+);
+assert.equal(
+  tenure.periodLabel({ year: 2022, month: 3 }, { year: 2023, month: 1 }),
+  "Março de 2022 - Janeiro de 2023",
+);
+
+const assetsDir = join(dist, "assets");
+const bundleText = (pageHtml) => {
+  const files = [
+    ...pageHtml.matchAll(/(?:src|href)="\/assets\/([^"]+\.js)"/g),
+  ].map((match) => match[1]);
+  assert.ok(files.length > 0, "Bundle JavaScript não encontrado em dist/assets.");
+  return files
+    .map((file) => readFileSync(join(assetsDir, file), "utf8"))
+    .join("\n");
+};
+const bundle = bundleText(html);
 
 for (const text of [
   "Engenheiro de Plataforma e Developer Experience",
   "Analista de Frontend",
+  "Duração:",
+  "menos de 1 mês",
   "PO UI",
   "O que eu construí no PO UI",
-  "O que entrou na v22",
-  "Preview de componentes",
+  "Componente do zero",
+  "po-timepicker",
+  "Previews ao vivo",
   "Busca global",
-  "Tema Evo, sem quebrar o antigo",
+  "Tema Evo",
+  "Ver o estudo de caso completo",
   "Angular 22",
   "Baixar currículo",
   "PO Poker",
@@ -132,4 +179,125 @@ for (const text of [
   expectIncludes(bundle, text, "Bundle");
 }
 
-console.log("Checagem de fumaça concluída: metadados, domínio e conteúdo essencial estão presentes.");
+for (const image of [
+  "po-ui-v22-home",
+  "po-ui-v22-components",
+  "po-ui-v22-components-list",
+  "po-ui-v22-search",
+  "po-ui-v22-previews-card",
+  "po-ui-timepicker-card",
+  "po-ui-timepicker",
+  "po-ui-a11y-aaa",
+  "po-ui-a11y-aa",
+]) {
+  assert.ok(
+    readdirSync(assetsDir).some(
+      (file) => file.startsWith(`${image}-`) && file.endsWith(".webp"),
+    ),
+    `Imagem ${image}.webp está faltando em dist/assets.`,
+  );
+}
+
+const detailUrl = `${siteUrl}po-ui/`;
+const detailPath = join(dist, "po-ui", "index.html");
+assert.ok(
+  existsSync(detailPath),
+  "dist/po-ui/index.html não existe. A página de detalhes do PO UI não foi gerada.",
+);
+const detailHtml = readFileSync(detailPath, "utf8");
+expectIncludes(detailHtml, '<html lang="pt-BR">', "Idioma (PO UI)");
+expectIncludes(
+  detailHtml,
+  "<title>PO UI: po-timepicker, Angular 22 e acessibilidade | Luiz Gustavo</title>",
+  "Título (PO UI)",
+);
+expectIncludes(
+  detailHtml,
+  'content="Estudo de caso do PO UI: po-timepicker do zero, acessibilidade em escala, Angular 22, previews ao vivo, busca global e tema Evo, com capturas reais do portal. Por Luiz Gustavo."',
+  "Descrição (PO UI)",
+);
+expectIncludes(
+  detailHtml,
+  `<link rel="canonical" href="${detailUrl}" />`,
+  "Canonical (PO UI)",
+);
+expectIncludes(
+  detailHtml,
+  `property="og:url" content="${detailUrl}"`,
+  "og:url (PO UI)",
+);
+expectIncludes(
+  detailHtml,
+  `<script type="module" crossorigin src="/assets/`,
+  "Bundle da página do PO UI",
+);
+
+const detailBundle = bundleText(detailHtml);
+
+for (const text of [
+  "Por dentro do PO UI",
+  "Estudo de caso · PO UI",
+  "Um campo de horário construído do zero",
+  "Teclado e leitor de tela",
+  "12h, 24h e segundos",
+  "Pronto para formulários",
+  "Entrou na versão 21.9.0",
+  "Acessibilidade que muda a biblioteca inteira",
+  "AAA · Espaçoso.",
+  "AA · Compacto.",
+  "49 componentes e subcomponentes",
+  "Antes, trocar o nível de acessibilidade",
+  "Nível de acessibilidade alterado",
+  "Tamanhos continuam os antigos",
+  "Recarregar a página",
+  "Evento do próprio navegador",
+  "Cada componente recalcula o tamanho",
+  "PoUiThemeChange",
+  "CustomEvent",
+  "Um atributo no lugar de classes",
+  "p-size",
+  "Antes · classes por nível",
+  "Agora · atributo de tamanho",
+  "removeu 497 linhas e somou 235",
+  "PR #858 · estilos no po-style",
+  "O componente aparece funcionando",
+  "Achar o que precisa sem caçar no menu",
+  "Um tema novo sem quebrar o que existe",
+  "O que sustenta cada entrega",
+  "Releases da v22",
+  "20 versões da biblioteca",
+  "Angular 22",
+  "Segurança e CI",
+  "Retrocompatível",
+  "Remoção prevista para a v24",
+  "Fontes públicas:",
+  "No GitHub:",
+  "meus commits na 22.x.x",
+  "meus PRs no PO UI",
+  "Quer conversar sobre isso?",
+  "Baixar currículo",
+  "Capturas do portal público po-ui.io, feitas em dezembro de 2026.",
+]) {
+  expectIncludes(detailBundle, text, "Bundle do PO UI");
+}
+
+for (const ref of [
+  "/pull/2781",
+  "/pull/2821",
+  "/pull/2722",
+  "/pull/858",
+  "/commit/9311803b44e7e1be48b50a9af00f4c8b96a362fe",
+  "/commit/2693b40c04e3b8969c3b246f08bd408e77da433e",
+  "/commit/b9f66316279f2073cd4d7e074b1d59361d489184",
+  "/commit/875aaf9300be6f92e8a0d81162974f2f4de5272c",
+  "/commit/d0ee2ad082a051667d8c7f6c9b7c776227d33752",
+  "/pull/2440",
+  "/pull/2467",
+  "/pull/2604",
+  "/pull/3010",
+  "/releases/tag/v",
+]) {
+  expectIncludes(detailBundle, ref, "Referência no GitHub (PO UI)");
+}
+
+console.log("Checagem de fumaça concluída: metadados, domínio, página do PO UI, cálculo de tempo de experiência e conteúdo essencial estão presentes.");

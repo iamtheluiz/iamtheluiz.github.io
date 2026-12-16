@@ -1,10 +1,15 @@
 import { ArrowDown, Github } from "lucide-react";
+import {
+  periodLabel,
+  tenureLabel,
+  type YearMonth,
+} from "../lib/tenure";
 import { SectionHeading } from "./SectionHeading";
 
 type Role = {
   title: string;
-  period: string;
-  current?: boolean;
+  start: YearMonth;
+  end?: YearMonth;
   summary?: string;
   bullets: string[];
   tools?: string;
@@ -35,13 +40,12 @@ const experiences: Experience[] = [
     roles: [
       {
         title: "Analista de Frontend",
-        period: "Março de 2025 - Atualmente",
-        current: true,
+        start: { year: 2025, month: 3 },
         summary:
           "Desenvolvo e evoluo o PO UI, biblioteca de componentes Angular open source da TOTVS usada por aplicações corporativas. Atuo da API pública e documentação à compatibilidade e ao versionamento semântico.",
         bullets: [
-          "Atualizei o projeto para o Angular 22 e implementei melhorias no portal: previews ao vivo de componentes, busca global e novo tema Evo com retrocompatibilidade.",
-          "Mantenho componentes e traduzo handoffs do Figma em APIs consistentes, com foco em acessibilidade e consistência visual.",
+          "Levei o projeto ao Angular 22, construí o po-timepicker do zero e implementei melhorias no portal: previews ao vivo, busca global e tema Evo com retrocompatibilidade.",
+          "Mantenho componentes e traduzo handoffs do Figma em APIs consistentes, com foco em acessibilidade em escala: no nível AA, o tamanho dos componentes se ajusta sem recarregar a página.",
           "Estruturei a estratégia de testes dos componentes, com testes unitários (Jasmine/TestBed, fakeAsync), integração, regressão e automatização E2E.",
           "Reduzi o custo de renderização ao migrar animações SVG para keyframes CSS, melhorando a fluidez.",
           "Atuo no fluxo de releases e na revisão de PRs, colaborando com a comunidade para manter a estabilidade da biblioteca.",
@@ -56,7 +60,8 @@ const experiences: Experience[] = [
     roles: [
       {
         title: "DevOps Consultant",
-        period: "Março de 2022 - Janeiro de 2023",
+        start: { year: 2022, month: 3 },
+        end: { year: 2023, month: 1 },
         bullets: [
           "Criei o processo de entrega contínua de aplicações, padronizando pipelines em ambientes críticos e em migração.",
           "Desenvolvi extensões para Azure DevOps que automatizaram a criação de work items e a extração de logs de auditoria.",
@@ -67,7 +72,8 @@ const experiences: Experience[] = [
       },
       {
         title: "Desenvolvedor Full Stack",
-        period: "Janeiro de 2023 - Janeiro de 2024",
+        start: { year: 2023, month: 1 },
+        end: { year: 2024, month: 1 },
         bullets: [
           "Desenvolvi SPAs em React e TypeScript e implementei telas para um sistema de entregas a partir de mockups.",
           "Prestei sustentação de aplicativos móveis com React Native e criei processos de CI/CD no Azure DevOps para aplicações React e Angular.",
@@ -132,15 +138,19 @@ export function Work() {
                     >
                       {experience.company}
                     </a>
-                    {role.current && (
+                    {!role.end && (
                       <span className="ml-1 inline-flex items-center rounded-full border border-cyan-700/20 bg-cyan-50 px-2.5 py-0.5 text-xs font-medium text-cyan-800">
                         Atual
                       </span>
                     )}
                   </div>
 
-                  <p className="mt-1 text-sm font-medium text-gray-500">
-                    {role.period}
+                  <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-gray-500">
+                    <span>{periodLabel(role.start, role.end)}</span>{" "}
+                    <span className="inline-flex items-center rounded-full border border-cyan-700/15 bg-cyan-50/70 px-2.5 py-0.5 text-xs font-medium text-cyan-800">
+                      <span className="sr-only">Duração: </span>
+                      {tenureLabel(role.start, role.end)}
+                    </span>
                   </p>
 
                   {role.summary && (

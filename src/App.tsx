@@ -3,7 +3,7 @@ import { Contact } from "./components/Contact";
 import { Education } from "./components/Education";
 import { Intro } from "./components/Intro";
 import { Navigation } from "./components/Navigation";
-import { PoUiCase } from "./components/PoUiCase";
+import { PoUiShowcase } from "./components/PoUiShowcase";
 import { Projects } from "./components/Projects";
 import { Work } from "./components/Work";
 
@@ -30,7 +30,7 @@ function App() {
       <main id="main-content">
         <Intro />
         <Work />
-        <PoUiCase />
+        <PoUiShowcase />
         <Projects />
         <Education />
         <Certification />
