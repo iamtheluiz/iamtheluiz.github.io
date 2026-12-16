@@ -40,6 +40,7 @@ const experiences: Experience[] = [
         summary:
           "Desenvolvo e evoluo o PO UI, biblioteca de componentes Angular open source da TOTVS usada por aplicações corporativas. Atuo da API pública e documentação à compatibilidade e ao versionamento semântico.",
         bullets: [
+          "Atualizei o projeto para o Angular 22 e implementei melhorias no portal: previews ao vivo de componentes, busca global e novo tema Evo com retrocompatibilidade.",
           "Mantenho componentes e traduzo handoffs do Figma em APIs consistentes, com foco em acessibilidade e consistência visual.",
           "Estruturei a estratégia de testes dos componentes, com testes unitários (Jasmine/TestBed, fakeAsync), integração, regressão e automatização E2E.",
           "Reduzi o custo de renderização ao migrar animações SVG para keyframes CSS, melhorando a fluidez.",
@@ -178,7 +179,7 @@ export function Work() {
                           className="inline-flex items-center gap-1.5 text-sm font-medium text-cyan-800 underline decoration-cyan-700/30 underline-offset-4 transition-colors hover:decoration-cyan-700"
                         >
                           <ArrowDown className="h-4 w-4" aria-hidden="true" />
-                          Como eu trabalho no PO UI
+                          O que eu construí no PO UI
                         </a>
                       </div>
                     )}

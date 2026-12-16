@@ -1,64 +1,71 @@
 import {
   ArrowDown,
   ArrowRight,
-  Component,
-  Figma,
-  GitPullRequest,
-  RotateCcw,
-  ShieldCheck,
+  ExternalLink,
+  GitBranch,
+  Layers,
+  LayoutGrid,
+  Palette,
+  Search,
 } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
 const steps = [
   {
     number: "01",
-    stage: "Entrada",
-    icon: Figma,
-    title: "Handoff e necessidade",
+    stage: "Base",
+    icon: Layers,
+    title: "Angular 22",
     description:
-      "Telas do Figma, consistência visual e acessibilidade são o ponto de partida, não a entrega final.",
+      "Dependências, build, testes e migrações automáticas atualizados para o Angular 22.",
   },
   {
     number: "02",
-    stage: "Construção",
-    icon: Component,
-    title: "Componente e API pública",
+    stage: "Tema",
+    icon: Palette,
+    title: "Tema Evo",
     description:
-      "Em Angular, o componente nasce com API consistente, documentação e versionamento semântico para quem vai consumir.",
+      "Novo esquema de cores como padrão, com o tema anterior disponível como opção legada.",
   },
   {
     number: "03",
-    stage: "Provas",
-    icon: ShieldCheck,
-    title: "Qualidade em camadas",
+    stage: "Preview",
+    icon: LayoutGrid,
+    title: "Previews ao vivo",
     description:
-      "Testes unitários, de integração, regressão e E2E, com acessibilidade e consistência visual fazendo parte do critério.",
+      "Grade de componentes com exemplos reais rodando, carregados só quando aparecem na tela.",
   },
   {
     number: "04",
-    stage: "Evolução",
-    icon: GitPullRequest,
-    title: "Release e performance",
+    stage: "Busca",
+    icon: Search,
+    title: "Busca global",
     description:
-      "Revisão de PRs, fluxo de releases e cuidado com renderização, como na migração de animações SVG para keyframes CSS.",
+      "Ctrl+K para achar componentes, propriedades, eventos e guias, com links diretos.",
   },
 ];
 
-const decisions = [
+const features = [
   {
-    number: "01",
-    title: "API antes do pixel",
-    text: "A tela do Figma é o começo. O que fica é uma API consistente, documentada e compatível com quem já usa o componente.",
+    icon: LayoutGrid,
+    audience: "Para quem consome",
+    title: "Preview de componentes",
+    what: "A lista de componentes ganhou uma visão em grade com exemplos reais e ao vivo. Dá para alternar entre grade e lista, e a preferência fica salva no navegador. Os exemplos só são carregados quando aparecem na tela, com um espaço reservado enquanto chegam, para a página seguir leve.",
+    why: "A documentação deixa de ser só texto e passa a mostrar o componente funcionando. Quem avalia a biblioteca entende em segundos o que ela entrega, sem abrir página por página.",
   },
   {
-    number: "02",
-    title: "Teste é parte do componente",
-    text: "Estruturei a estratégia de testes dos componentes, de unitários com Jasmine, TestBed e fakeAsync à integração, regressão e E2E. Em uma biblioteca usada por várias aplicações, testar não é etapa final: é manter o contrato confiável.",
+    icon: Search,
+    audience: "Para quem procura",
+    title: "Busca global",
+    what: "Uma busca aberta com Ctrl+K (ou Cmd+K no Mac) que percorre componentes, propriedades, eventos e guias. Tem filtro por tipo, atalhos diretos e opção de copiar o link do resultado. O menu também foi reorganizado por categorias.",
+    why: "Em vez de caçar no menu, a pessoa digita o que precisa e chega direto ao componente, à propriedade ou ao guia certo.",
   },
   {
-    number: "03",
-    title: "Renderização também é experiência",
-    text: "Migrei animações SVG para keyframes CSS para reduzir o custo de renderização e melhorar a fluidez. Performance entra na mesma conversa que acessibilidade e consistência visual.",
+    icon: Palette,
+    audience: "Para quem já usa",
+    title: "Tema Evo, sem quebrar o antigo",
+    what: "O tema Evo renova cores e identidade visual e passa a valer por padrão assim que a biblioteca é atualizada, sem exigir mudança de código. Quem precisa de mais tempo pode continuar no tema anterior: ele segue disponível como opção legada, e o comando de atualização do Angular oferece uma migração automática opcional. A remoção do legado está prevista para a v24.",
+    why: "A identidade nova chega sem obrigar as aplicações existentes a migrar tudo de uma vez.",
   },
 ];
 
@@ -71,41 +78,58 @@ export function PoUiCase() {
     >
       <SectionHeading
         id="po-ui-title"
-        title="Como eu trabalho no PO UI"
-        description="Do handoff do Figma ao release: o que um componente de biblioteca precisa ter para servir a times que eu nunca vou conhecer."
+        title="O que eu construí no PO UI"
+        description="Entregas reais na biblioteca open source de componentes Angular da TOTVS, explicadas sem jargão."
       />
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start">
         <p className="max-w-3xl text-[15px] leading-relaxed text-gray-600 md:text-base">
           O PO UI é a biblioteca open source de componentes Angular da TOTVS.
-          Trabalho na camada que outras pessoas usam para construir aplicações
-          corporativas: componentes, API pública, documentação, compatibilidade
-          e versionamento semântico.
+          No ciclo da versão 22, atualizei o projeto para o Angular 22 e
+          implementei melhorias no portal e no tema. Abaixo estão as entregas
+          que mais mudam a experiência de quem usa e de quem avalia a
+          biblioteca.
         </p>
-        <figure className="rounded-2xl border border-gray-200/80 bg-gray-50/70 p-5 md:p-6">
-          <blockquote className="text-[15px] font-medium leading-relaxed text-slate-900 md:text-base">
-            “Projetar componentes que precisam funcionar para times que eu
-            nunca vou conhecer, sem quebrar contrato.”
-          </blockquote>
-          <figcaption className="mt-3 text-sm text-gray-500">
-            O princípio que guia meu trabalho na biblioteca.
-          </figcaption>
-        </figure>
+        <div className="rounded-2xl border border-gray-200/80 bg-gray-50/70 p-5 text-sm leading-relaxed text-gray-700 md:p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-800">
+            Ficha da entrega
+          </p>
+          <dl className="mt-3 space-y-2">
+            <div>
+              <dt className="inline font-semibold text-slate-950">
+                Projeto:{" "}
+              </dt>
+              <dd className="inline">PO UI (TOTVS)</dd>
+            </div>
+            <div>
+              <dt className="inline font-semibold text-slate-950">
+                Minha atuação:{" "}
+              </dt>
+              <dd className="inline">
+                atualização para o Angular 22, portal e tema Evo
+              </dd>
+            </div>
+            <div>
+              <dt className="inline font-semibold text-slate-950">
+                Release:{" "}
+              </dt>
+              <dd className="inline">v22.0.0, novembro de 2026</dd>
+            </div>
+          </dl>
+        </div>
       </div>
 
       <figure className="mt-8 rounded-2xl bg-slate-950 p-5 text-white md:p-8">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
-              Mapa do processo
+              Mapa da versão 22
             </p>
             <h3 className="mt-2 text-xl font-semibold tracking-tight md:text-2xl">
-              Do handoff ao release
+              O que entrou na v22
             </h3>
           </div>
-          <p className="text-sm text-slate-400">
-            Ciclo de vida de um componente
-          </p>
+          <p className="text-sm text-slate-400">Quatro entregas, um ciclo</p>
         </div>
 
         <ol className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-4">
@@ -152,48 +176,71 @@ export function PoUiCase() {
         </ol>
 
         <figcaption className="mt-7 flex items-start gap-2.5 border-t border-white/10 pt-5 text-sm leading-relaxed text-slate-300">
-          <RotateCcw
+          <GitBranch
             className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400"
             aria-hidden="true"
           />
           <span>
-            O release não fecha o ciclo: revisão de PRs e feedback da comunidade
-            alimentam a próxima versão.
+            A v22.0.0 foi publicada em novembro de 2026: base atualizada,
+            identidade nova e um portal mais fácil de explorar, sem quebrar
+            quem já usa a biblioteca.
           </span>
         </figcaption>
       </figure>
 
       <div className="mt-10">
         <h3 className="text-xl font-semibold tracking-tight text-slate-950 md:text-2xl">
-          Três decisões que mostram como eu penso
+          Três entregas em poucas palavras
         </h3>
         <div className="mt-5 grid gap-4 md:grid-cols-3 md:gap-6">
-          {decisions.map((decision) => (
-            <article
-              key={decision.number}
-              className="flex h-full flex-col rounded-2xl border bg-card p-5 shadow-sm md:p-6"
-            >
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-800">
-                {decision.number}
-              </span>
-              <h4 className="mt-3 text-lg font-semibold leading-snug tracking-tight text-slate-950">
-                {decision.title}
-              </h4>
-              <p className="mt-3 text-[15px] leading-relaxed text-gray-600">
-                {decision.text}
-              </p>
-            </article>
-          ))}
+          {features.map((feature) => {
+            const Icon = feature.icon;
+            return (
+              <article
+                key={feature.title}
+                className="flex h-full flex-col rounded-2xl border bg-card p-5 shadow-sm md:p-6"
+              >
+                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-cyan-800">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  {feature.audience}
+                </span>
+                <h4 className="mt-3 text-lg font-semibold leading-snug tracking-tight text-slate-950">
+                  {feature.title}
+                </h4>
+                <p className="mt-3 text-[15px] leading-relaxed text-gray-600">
+                  {feature.what}
+                </p>
+                <div className="mt-auto pt-4">
+                  <p className="border-t border-gray-100 pt-3 text-sm leading-relaxed text-gray-700">
+                    <strong className="font-semibold text-slate-950">
+                      Por que importa:{" "}
+                    </strong>
+                    {feature.why}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
         </div>
-        <p className="mt-6 text-sm text-gray-600">
-          Biblioteca oficial:{" "}
+        <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-600">
+          <span>Fontes públicas:</span>
           <a
             href="https://po-ui.io/"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-cyan-800 underline decoration-cyan-700/30 underline-offset-4 transition-colors hover:decoration-cyan-700"
+            className="inline-flex items-center gap-1.5 font-medium text-cyan-800 underline decoration-cyan-700/30 underline-offset-4 transition-colors hover:decoration-cyan-700"
           >
             po-ui.io
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+          <a
+            href="https://github.com/po-ui/po-angular/tree/22.x.x"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-medium text-cyan-800 underline decoration-cyan-700/30 underline-offset-4 transition-colors hover:decoration-cyan-700"
+          >
+            histórico da versão 22 no GitHub
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </p>
       </div>
