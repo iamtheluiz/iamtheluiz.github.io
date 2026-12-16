@@ -73,7 +73,7 @@ export function PoUiShowcase() {
             <a
               key={item.id}
               href={`/po-ui/#${item.id}`}
-              aria-label={`${item.title}: ver como fiz no estudo de caso do PO UI`}
+              aria-label={`${item.title}: ver como contribuí no PO UI`}
               className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-cyan-700/30 hover:shadow-md"
             >
               <div className="relative aspect-[3/2] overflow-hidden border-b bg-gray-50">
@@ -117,7 +117,7 @@ export function PoUiShowcase() {
         </p>
         <Button asChild size="lg">
           <a href="/po-ui/">
-            Ver o estudo de caso completo
+            Ver todas as contribuições no PO UI
             <ArrowRight aria-hidden="true" />
           </a>
         </Button>

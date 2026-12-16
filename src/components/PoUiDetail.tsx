@@ -172,7 +172,7 @@ const a11yFlow = [
 function DetailNav() {
   return (
     <nav
-      aria-label="Navegação do estudo de caso"
+      aria-label="Navegação das contribuições no PO UI"
       className="sticky top-0 z-50 w-full border-b border-gray-200/80 bg-background/85 backdrop-blur"
     >
       <div className="container max-w-5xl mx-auto flex h-16 items-center justify-between gap-4">
@@ -310,7 +310,7 @@ export function PoUiDetail() {
         <header className="bg-slate-950 text-white">
           <div className="container max-w-5xl mx-auto pb-14 pt-12 md:pb-20 md:pt-20">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
-              Estudo de caso · PO UI
+              Contribuições no PO UI
             </p>
             <h1 className="mt-4 max-w-3xl text-balance text-4xl font-bold tracking-tight md:text-6xl">
               Por dentro do PO UI
@@ -323,7 +323,7 @@ export function PoUiDetail() {
             </p>
 
             <ul
-              aria-label="Resumo do estudo de caso"
+              aria-label="Resumo das contribuições no PO UI"
               className="mt-8 flex flex-wrap gap-2.5 text-sm text-slate-200"
             >
               {facts.map((fact) => (

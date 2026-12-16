@@ -178,7 +178,7 @@ for (const text of [
   "Previews ao vivo",
   "Busca global",
   "Tema Evo",
-  "Ver o estudo de caso completo",
+  "Ver todas as contribuições no PO UI",
   "61 pastas de componentes e subcomponentes",
   "A ideia do preview já existia",
   "pesquisa de melhoria do portal",
@@ -235,7 +235,7 @@ expectIncludes(
 );
 expectIncludes(
   detailHtml,
-  'content="Estudo de caso do PO UI: po-timepicker do zero, acessibilidade em escala, Angular 22, previews ao vivo, busca global e tema Evo, com capturas reais do portal. Por Luiz Gustavo."',
+  'content="Contribuições no PO UI: po-timepicker do zero, acessibilidade em escala, Angular 22, previews ao vivo, busca global e tema Evo, com capturas reais do portal. Por Luiz Gustavo."',
   "Descrição (PO UI)",
 );
 expectIncludes(
@@ -282,7 +282,7 @@ const detailBundle = bundleText(detailHtml);
 
 for (const text of [
   "Por dentro do PO UI",
-  "Estudo de caso · PO UI",
+  "Contribuições no PO UI",
   "Um campo de horário construído do zero",
   "Teclado e leitor de tela",
   "12h, 24h e segundos",
