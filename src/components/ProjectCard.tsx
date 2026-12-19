@@ -1,4 +1,4 @@
-import { Github, Globe, Youtube } from "lucide-react";
+import { ArrowRight, Github, Globe, Youtube } from "lucide-react";
 import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
 import type { Project, ProjectLinkKind } from "../data/projects";
@@ -7,6 +7,7 @@ const linkIcons = {
   site: Globe,
   github: Github,
   youtube: Youtube,
+  page: ArrowRight,
 } satisfies Record<ProjectLinkKind, typeof Globe>;
 
 type ProjectCardProps = {
@@ -92,6 +93,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {project.links.map((link, index) => {
             const Icon = linkIcons[link.kind];
             const isPrimary = featured && index === 0;
+            const isExternal = link.kind !== "page";
 
             return (
               <Button
@@ -102,8 +104,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
               >
                 <a
                   href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(isExternal
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
                   aria-label={link.ariaLabel}
                 >
                   <Icon aria-hidden="true" />

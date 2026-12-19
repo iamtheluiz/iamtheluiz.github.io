@@ -29,7 +29,7 @@ try {
     },
   });
 
-  const { renderHome, renderPoUi } = await import(
+  const { renderHome, renderPoUi, renderEcos } = await import(
     pathToFileURL(join(ssrDir, "prerender.mjs")).href
   );
 
@@ -37,6 +37,8 @@ try {
     ["index.html", renderHome()],
     ["po-ui.html", renderPoUi()],
     ["po-ui/index.html", renderPoUi()],
+    ["ecos-de-hermes.html", renderEcos()],
+    ["ecos-de-hermes/index.html", renderEcos()],
   ];
 
   for (const [file, markup] of pages) {
@@ -49,7 +51,9 @@ try {
     writeFileSync(target, html.replace(rootDiv, `<div id="root">${markup}</div>`));
   }
 
-  console.log("Páginas pré-renderizadas em dist/index.html e dist/po-ui/index.html.");
+  console.log(
+    "Páginas pré-renderizadas em dist/index.html, dist/po-ui/index.html e dist/ecos-de-hermes/index.html.",
+  );
 } finally {
   rmSync(ssrDir, { recursive: true, force: true });
 }

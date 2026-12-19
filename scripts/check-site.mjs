@@ -78,6 +78,21 @@ for (const text of [
   expectIncludes(html, text, "HTML pré-renderizado (home)");
 }
 
+expectIncludes(
+  html,
+  'href="/ecos-de-hermes/"',
+  "Cartão do Ecos de Hermes na home",
+);
+expectIncludes(
+  html,
+  "15,1 mil inscritos e 7.440.849 visualizações no canal Eventos em Foco",
+  "Destaque atualizado do Ecos de Hermes",
+);
+assert.ok(
+  !html.includes("14 mil inscritos"),
+  "O destaque antigo do Ecos de Hermes ainda está na home.",
+);
+
 for (const file of [
   "CNAME",
   "og-image.png",
@@ -110,6 +125,11 @@ expectIncludes(
 const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
 expectIncludes(sitemap, `<loc>${siteUrl}</loc>`, "sitemap.xml");
 expectIncludes(sitemap, `<loc>${siteUrl}po-ui/</loc>`, "sitemap.xml (PO UI)");
+expectIncludes(
+  sitemap,
+  `<loc>${siteUrl}ecos-de-hermes/</loc>`,
+  "sitemap.xml (Ecos de Hermes)",
+);
 assert.ok(
   statSync(join(dist, "og-image.png")).size > 20000,
   "og-image.png parece incompleta.",
@@ -197,6 +217,8 @@ for (const text of [
   "Atuo no PO UI, a biblioteca open source de componentes Angular da TOTVS. Cargo formal: Analista de Frontend (TOTVS, desde mar/2025).",
   "luiz.s.vasconcellos@gmail.com",
   "Pular para o conteúdo",
+  "15,1 mil inscritos e 7.440.849 visualizações no canal Eventos em Foco",
+  "Ver a história",
 ]) {
   expectIncludes(bundle, text, "Bundle");
 }
@@ -211,6 +233,23 @@ for (const image of [
   "po-ui-timepicker",
   "po-ui-a11y-aaa",
   "po-ui-a11y-aa",
+  "ecos-app-2024",
+  "ecos-app-atual",
+  "ecos-app-artigo",
+  "ecos-app-ia",
+  "marca-logo-completo",
+  "marca-avatar",
+  "marca-banner",
+  "ecos-poc-quadro",
+  "bot-produtor-editorial",
+  "bot-tendencias",
+  "bot-pesquisador",
+  "bot-fatos",
+  "bot-roteirista",
+  "bot-revisor",
+  "bot-midia",
+  "bot-estrategista",
+  "bot-publicador",
 ]) {
   assert.ok(
     readdirSync(assetsDir).some(
@@ -266,9 +305,146 @@ for (const text of [
   expectIncludes(detailHtml, text, "HTML pré-renderizado (PO UI)");
 }
 
+const ecosUrl = `${siteUrl}ecos-de-hermes/`;
+const ecosPath = join(dist, "ecos-de-hermes", "index.html");
+assert.ok(
+  existsSync(ecosPath),
+  "dist/ecos-de-hermes/index.html não existe. A página do Ecos de Hermes não foi gerada.",
+);
+const ecosHtml = readFileSync(ecosPath, "utf8");
+expectIncludes(ecosHtml, '<html lang="pt-BR">', "Idioma (Ecos de Hermes)");
+expectIncludes(
+  ecosHtml,
+  "<title>Ecos de Hermes: da matéria ao estúdio de vídeo | Luiz Gustavo</title>",
+  "Título (Ecos de Hermes)",
+);
+expectIncludes(
+  ecosHtml,
+  'content="Por dentro do Ecos de Hermes: a POC com nove agentes (OpenBot + OpenCode) em operação assistida, o sistema próprio de produção de vídeo-notícia em TypeScript, React, Remotion, FFmpeg, Python e IA, e a história em cinco fases."',
+  "Descrição (Ecos de Hermes)",
+);
+expectIncludes(
+  ecosHtml,
+  `<link rel="canonical" href="${ecosUrl}" />`,
+  "Canonical (Ecos de Hermes)",
+);
+expectIncludes(
+  ecosHtml,
+  `property="og:url" content="${ecosUrl}"`,
+  "og:url (Ecos de Hermes)",
+);
+expectIncludes(
+  ecosHtml,
+  `<script type="module" crossorigin src="/assets/`,
+  "Bundle da página do Ecos de Hermes",
+);
+
+for (const id of [
+  "conteudo",
+  "linha-do-tempo",
+  "como-funciona",
+  "tecnologias",
+  "avancos",
+  "agentes",
+  "canal",
+  "contato",
+]) {
+  expectIncludes(ecosHtml, `id="${id}"`, `Âncora #${id} (Ecos de Hermes)`);
+}
+let previousSectionAt = -1;
+for (const id of [
+  "agentes",
+  "como-funciona",
+  "tecnologias",
+  "linha-do-tempo",
+  "avancos",
+  "canal",
+]) {
+  const sectionAt = ecosHtml.indexOf(`id="${id}"`);
+  assert.ok(
+    sectionAt > previousSectionAt,
+    `Seção #${id} fora da ordem da página (POC primeiro, história depois).`,
+  );
+  previousSectionAt = sectionAt;
+}
+const ecosDetailsCount = (ecosHtml.match(/<details/g) || []).length;
+assert.ok(
+  ecosDetailsCount >= 5,
+  `Esperado ao menos 5 blocos recolhíveis no Ecos de Hermes; encontrado ${ecosDetailsCount}.`,
+);
+
+for (const anchor of [
+  "agentes",
+  "como-funciona",
+  "tecnologias",
+  "linha-do-tempo",
+  "avancos",
+  "canal",
+]) {
+  expectIncludes(
+    ecosHtml,
+    `href="#${anchor}"`,
+    `Link para #${anchor} (Ecos de Hermes)`,
+  );
+}
+
+for (const text of [
+  "Por dentro do Ecos de Hermes",
+  "O método saiu do app e virou operação assistida",
+  "Origem: a matéria vira Short",
+  "Ver o papel de cada um dos nove agentes",
+  "Detalhes e captura da fase 1",
+  "Números e módulos da fase 2",
+  "Detalhes e captura da fase 3",
+  "Estudo do canal (08/11/2026): números e leitura",
+  "Ver a história do app, de 2024 à operação com agentes",
+  "Operação assistida, não produção autônoma.",
+  "A equipe em conversa",
+  "Simulação ilustrativa: as falas resumem o fluxo documentado",
+  "Os avatares seguem o estilo do OpenBot",
+  "Marca atual do Eventos em Foco: logo completa, avatar só com a lupa",
+  "7.440.849",
+  "Abrir canal no YouTube",
+  "Fontes e escopo:",
+]) {
+  expectIncludes(ecosHtml, text, "HTML pré-renderizado (Ecos de Hermes)");
+}
+for (const forbidden of [
+  "100% automático",
+  "sem intervenção humana",
+  "IA própria",
+  "substituiu o Echoes",
+  "Nx mais rápido no pipeline inteiro",
+  "Revista Oeste",
+  "Money Times",
+  "Neofeed",
+  "Poder360",
+  "Metrópoles",
+  "Google Trends",
+  "Wikimedia",
+  "GDELT",
+  "sétimo avanço",
+  "Ver como a POC funcionou",
+  "POC de produção com agentes (OpenBot + OpenCode)",
+  "Ver ferramentas (",
+  "Deltan",
+  "Gayer",
+  "Fux",
+]) {
+  assert.ok(
+    !ecosHtml.toLowerCase().includes(forbidden.toLowerCase()),
+    `Texto proibido na página do Ecos de Hermes: "${forbidden}"`,
+  );
+}
+assert.ok(
+  !/\bLula\b/i.test(ecosHtml),
+  'Texto proibido na página do Ecos de Hermes: nome de político específico.',
+);
+
 for (const [label, pageHtml] of [
   ["Home", html],
   ["PO UI", detailHtml],
+  ["Ecos de Hermes", ecosHtml],
 ]) {
   for (const [, asset] of pageHtml.matchAll(/src="(\/assets\/[^"]+)"/g)) {
     assert.ok(
@@ -349,4 +525,39 @@ for (const ref of [
   expectIncludes(detailBundle, ref, "Referência no GitHub (PO UI)");
 }
 
-console.log("Checagem de fumaça concluída: metadados, domínio, HTML pré-renderizado, página do PO UI, cálculo de tempo de experiência e conteúdo essencial estão presentes.");
+const ecosBundle = bundleText(ecosHtml);
+
+for (const text of [
+  "Por dentro do Ecos de Hermes",
+  "Projeto autoral · desde 2024",
+  "De uma matéria a um estúdio de vídeo",
+  "Origem: a matéria vira Short",
+  "Consolidação: mais formatos e módulos",
+  "IA no navegador e a retomada",
+  "Segunda geração: IA com escolha de motor e vídeo mais rápido",
+  "Método editorial e operação do canal",
+  "O método saiu do app e virou operação assistida",
+  "Ver o papel de cada um dos nove agentes",
+  "Ganhos medidos e limites",
+  "OpenBot",
+  "OpenCode",
+  "Operação assistida, não produção autônoma.",
+  "33 envios concluídos",
+  "envios concluídos pela API",
+  "7 autorais e 26 reposts",
+  "27 públicos (7 autorais e 20 reposts)",
+  "6 privados (reposts)",
+  "hash SHA-256",
+  "15,1 mil",
+  "7.440.849",
+  "3.941",
+  "Fontes e escopo:",
+  "Onde ver o projeto:",
+  "Quer conversar sobre o projeto?",
+  "Capturas do app Ecos de Hermes feitas localmente em 18/12/2026.",
+  "https://www.youtube.com/@EventosEmFoco",
+]) {
+  expectIncludes(ecosBundle, text, "Bundle do Ecos de Hermes");
+}
+
+console.log("Checagem de fumaça concluída: metadados, domínio, HTML pré-renderizado, páginas do PO UI e do Ecos de Hermes, cálculo de tempo de experiência e conteúdo essencial estão presentes.");

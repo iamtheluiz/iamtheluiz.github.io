@@ -3,35 +3,50 @@ import path from "node:path"
 import react from "@vitejs/plugin-react"
 import { defineConfig, type Plugin } from "vite"
 
-// Serve a página de detalhes em /po-ui/ no dev e no GitHub Pages.
-function poUiPage(): Plugin {
+const cleanPages = [
+  { route: "/po-ui", html: "po-ui.html" },
+  { route: "/ecos-de-hermes", html: "ecos-de-hermes.html" },
+]
+
+// Serve as páginas de detalhes em /po-ui/ e /ecos-de-hermes/ no dev e no GitHub Pages.
+function cleanPageRoutes(): Plugin {
   return {
-    name: "po-ui-page",
+    name: "clean-page-routes",
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
-        if (req.url && /^\/po-ui\/?(?:\?.*)?$/.test(req.url)) {
-          req.url = "/po-ui.html"
-        }
+        if (!req.url) return next()
+        const page = cleanPages.find((item) =>
+          new RegExp(`^${item.route}/?(?:\\?.*)?$`).test(req.url as string),
+        )
+        if (page) req.url = `/${page.html}`
         next()
       })
     },
     closeBundle() {
-      const source = path.resolve(__dirname, "dist/po-ui.html")
-      const target = path.resolve(__dirname, "dist/po-ui/index.html")
-      if (!existsSync(source)) return
-      mkdirSync(path.dirname(target), { recursive: true })
-      copyFileSync(source, target)
+      for (const page of cleanPages) {
+        const source = path.resolve(__dirname, "dist", page.html)
+        const target = path.resolve(
+          __dirname,
+          "dist",
+          page.route.slice(1),
+          "index.html",
+        )
+        if (!existsSync(source)) continue
+        mkdirSync(path.dirname(target), { recursive: true })
+        copyFileSync(source, target)
+      }
     },
   }
 }
 
 export default defineConfig({
-  plugins: [react(), poUiPage()],
+  plugins: [react(), cleanPageRoutes()],
   build: {
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, "index.html"),
         poUi: path.resolve(__dirname, "po-ui.html"),
+        ecosDeHermes: path.resolve(__dirname, "ecos-de-hermes.html"),
       },
     },
   },

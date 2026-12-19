@@ -6,7 +6,7 @@ import hydroImage from "../assets/projects/hydro-registry.webp";
 import poPokerImage from "../assets/projects/po-ui-poker.webp";
 import taigaImage from "../assets/projects/taiga.webp";
 
-export type ProjectLinkKind = "site" | "github" | "youtube";
+export type ProjectLinkKind = "site" | "github" | "youtube" | "page";
 
 export type ProjectLink = {
   label: string;
@@ -77,8 +77,8 @@ export const projects: Project[] = [
     slug: "ecos-de-hermes",
     name: "Ecos de Hermes",
     description:
-      "Projeto autoral de tecnologia e comunicação: vídeos curtos sobre geopolítica, economia e finanças com pipeline próprio em TypeScript, React Remotion e IA.",
-    tags: ["TypeScript", "React Remotion", "Inteligência Artificial"],
+      "Projeto autoral de tecnologia e comunicação: começou como gerador de Shorts de notícia e virou um sistema próprio de produção de vídeo-notícia, da pauta ao arquivo pronto para publicar, com IA e método editorial.",
+    tags: ["TypeScript", "React", "Remotion", "Python", "IA"],
     image: ecosImage,
     imageAlt: "Símbolo do projeto Ecos de Hermes",
     imageWidth: 460,
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     imageFit: "contain",
     featured: true,
     highlight: {
-      text: "14 mil inscritos e mais de 6 milhões de visualizações no canal Eventos em Foco.",
+      text: "15,1 mil inscritos e 7.440.849 visualizações no canal Eventos em Foco (página pública em 18/12/2026).",
       logo: {
         src: eventosLogo,
         alt: "Logo do canal Eventos em Foco",
@@ -95,6 +95,12 @@ export const projects: Project[] = [
       },
     },
     links: [
+      {
+        label: "Ver a história",
+        href: "/ecos-de-hermes/",
+        kind: "page",
+        ariaLabel: "Ver a história do Ecos de Hermes",
+      },
       {
         label: "Canal no YouTube",
         href: "https://www.youtube.com/@EventosEmFoco",
